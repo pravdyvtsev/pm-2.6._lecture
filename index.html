@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Тема 2.6. Сфера виконання «Ресурси» — PMBOK® Guide (8-ме видання)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Cyrillic-complete font stack matching Briefing voice */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #9a5b00;
+      --focus: #1f4e5f;
+      --pill-soft: #f5e6c4;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .portal-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    .masthead {
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-xl);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Main 2-column grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 280px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Left Navigation Rail */
+    .lecture-rail {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .rail-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .rail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .progress-bar-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .rail-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .rail-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .rail-nav a:hover,
+    .rail-nav a.is-current {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .rail-nav a .nav-idx {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Jump Bar */
+    .mobile-jump-bar {
+      display: none;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .mobile-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .mobile-jump-links a {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Narrative Content Column */
+    .lecture-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .lecture-section {
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      font-weight: 500;
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+      line-height: 1.25;
+    }
+
+    p {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    ul.editorial-list {
+      max-width: 66ch;
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0.04em;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .btn-secondary.is-active,
+    .btn-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin: var(--space-md) 0;
+    }
+
+    /* Tags / Badges */
+    .tag {
+      display: inline-block;
+      background: var(--pill-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-positive {
+      background: color-mix(in srgb, var(--positive) 14%, var(--surface-container-low));
+      color: var(--positive);
+    }
+
+    .tag-warning {
+      background: color-mix(in srgb, var(--warning) 14%, var(--surface-container-low));
+      color: var(--warning);
+    }
+
+    .tag-error {
+      background: color-mix(in srgb, var(--error) 12%, var(--surface-container-low));
+      color: var(--error);
+    }
+
+    .tag-slate {
+      background: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Timing Cards */
+    .timing-item {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .timing-item.is-done {
+      background: color-mix(in srgb, var(--positive) 6%, var(--surface-container-low));
+      border-color: var(--positive);
+    }
+
+    .timing-time {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    .timer-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* VRIO Interactive Matrix */
+    .vrio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .vrio-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 74px;
+    }
+
+    .vrio-toggle.is-yes {
+      background: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+      border-color: var(--positive);
+    }
+
+    .vrio-letter {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+
+    /* Process Explorer */
+    .process-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .process-node {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 110px;
+    }
+
+    .process-node.is-selected {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+
+    .itto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .itto-col {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* RACI Interactive Cells */
+    .raci-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .raci-btn[data-val="R"] {
+      background: color-mix(in srgb, var(--data-1) 15%, var(--surface-container-low));
+      color: var(--data-1);
+      border-color: var(--data-1);
+    }
+    .raci-btn[data-val="A"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .raci-btn[data-val="C"] {
+      background: color-mix(in srgb, var(--data-3) 14%, var(--surface-container-low));
+      color: var(--data-3);
+      border-color: var(--data-3);
+    }
+    .raci-btn[data-val="I"] {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* SVG chart containers */
+    .chart-frame {
+      width: 100%;
+      min-height: 290px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .chart-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Formulas */
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+
+    /* Case & Quiz Options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn.is-correct {
+      background: color-mix(in srgb, var(--positive) 12%, var(--surface-container-low));
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      border-color: var(--error);
+    }
+
+    .feedback-panel {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+
+    .feedback-panel.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .feedback-panel.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .lecture-rail {
+        display: none;
+      }
+      .mobile-jump-bar {
+        display: block;
+      }
+      .vrio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-shell {
+        padding: var(--space-sm);
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: none;
+      }
+      .timing-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .vrio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Лекційний модуль 2.6</span>
+          <span class="dossier-meta">PMI PMBOK® Guide • 8-ме видання (2025) • ОПП «Організація виробництва»</span>
+        </div>
+        <span class="dossier-meta">3 курс • Фаховий молодший бакалавр • 90 хв</span>
+      </div>
+
+      <h1 class="title">Сфера виконання «Ресурси» (Resources Performance Domain)</h1>
+      <p class="standfirst">
+        Планування, оцінювання, залучення, розвиток і контроль людських, матеріально-технічних та віртуальних ресурсів у проєктах машинобудівного виробництва: від формування цехових команд до оцінки OEE та інтеграції з ШІ.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="figure-card">
+          <span class="index-num">01 / РЕГЛАМЕНТ ПАРИ</span>
+          <div class="value">90 хв</div>
+          <div class="caption">1 академічна пара (7 структурованих етапів)</div>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 / ПРОЦЕСНИЙ КОНТУР</span>
+          <div class="value">5 процесів</div>
+          <div class="caption">У 3 фокус-зонах PMBOK® 8th Edition</div>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 / КРИТЕРІЙ СВІТОВОГО КЛАСУ</span>
+          <div class="value">OEE ≥ 85%</div>
+          <div class="caption">Ключова метрика ефективності обладнання</div>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">04 / БАЗОВИЙ КЕЙС</span>
+          <div class="value">Цех ЧПК № 2</div>
+          <div class="caption">Модернізація парку верстатів (14,2 млн грн)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE QUICK NAV -->
+    <nav class="mobile-jump-bar" aria-label="Швидка навігація лекцією">
+      <div class="dossier-meta">Зміст лекції (швидкий перехід)</div>
+      <div class="mobile-jump-links">
+        <a href="#sec-passport">01 Паспорт</a>
+        <a href="#sec-concepts">02 Концепції</a>
+        <a href="#sec-processes">03 Процеси</a>
+        <a href="#sec-tailoring">04 Адаптація</a>
+        <a href="#sec-interactions">05 Взаємодія</a>
+        <a href="#sec-metrics">06 Метрики</a>
+        <a href="#sec-case">07 Кейс і тест</a>
+      </div>
+    </nav>
+
+    <!-- MAIN 2-COLUMN GRID -->
+    <div class="page-grid">
+      <!-- LEFT NAVIGATION RAIL -->
+      <aside class="lecture-rail" aria-label="Панель навігації викладача">
+        <div class="rail-box">
+          <h2 class="rail-title">Прогрес заняття (90 хв)</h2>
+          <div id="rail-progress-text" class="num-cell" style="font-weight:600;">Опрацьовано: 0 / 90 хв (0%)</div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="rail-progress-fill" class="progress-bar-fill"></div>
+          </div>
+          <p style="font-size:0.8125rem; color:var(--on-surface-variant); margin:0 0 var(--space-sm) 0;">
+            Позначайте етапи в Розділі 01 під час проведення пари — стан зберігається автоматично.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-all" onclick="handleResetProgress(this)" style="width:100%;">
+            Скинути прогрес заняття
+          </button>
+        </div>
+
+        <nav class="rail-box" aria-label="Розділи лекції">
+          <h2 class="rail-title">Структура лекції</h2>
+          <ul class="rail-nav">
+            <li><a href="#sec-passport"><span class="nav-idx">01</span>Паспорт і таймінг (90 хв)</a></li>
+            <li><a href="#sec-concepts"><span class="nav-idx">02</span>Ключові концепції та VRIO</a></li>
+            <li><a href="#sec-processes"><span class="nav-idx">03</span>Процеси, RACI і компетенції</a></li>
+            <li><a href="#sec-tailoring"><span class="nav-idx">04</span>Адаптація (Tailoring) і ШІ</a></li>
+            <li><a href="#sec-interactions"><span class="nav-idx">05</span>Взаємодія з іншими доменами</a></li>
+            <li><a href="#sec-metrics"><span class="nav-idx">06</span>Перевірка результатів і OEE</a></li>
+            <li><a href="#sec-case"><span class="nav-idx">07</span>Виробничий кейс, тест, глосарій</a></li>
+          </ul>
+        </nav>
+
+        <div class="rail-box">
+          <h2 class="rail-title">Самоперевірка (Тест)</h2>
+          <div id="rail-quiz-score" class="num-cell" style="font-weight:600;">Результат: 0 / 8</div>
+          <p style="font-size:0.8125rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0 0;">
+            Контрольні питання в кінці лекції закріплюють компетентності ОПП «Організація виробництва».
+          </p>
+        </div>
+      </aside>
+
+      <!-- MAIN LECTURE CONTENT -->
+      <main class="lecture-main">
+
+        <!-- SECTION 1: PASSPORT & 90-MIN TIMING -->
+        <section id="sec-passport" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 01</span>
+              <span class="dossier-meta">Методичний паспорт • Розподіл часу 90 хв</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Паспорт лекції та хронометраж академічної пари</h2>
+          <p class="section-lead">
+            У 8-му виданні PMBOK® Guide (2025) концепцію «Знань з управління ресурсами» синтезовано в інтегровану сферу виконання «Ресурси» (Section 2.6), що безпосередньо керує людьми, обладнанням і цифровими активами для створення цінності.
+          </p>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Елемент паспорта</th>
+                  <th>Змістове наповнення для ОПП «Організація виробництва»</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Спеціальність та рівень</strong></td>
+                  <td>073 «Менеджмент», ОПП «Організація виробництва» — 3 курс, фаховий молодший бакалавр</td>
+                </tr>
+                <tr>
+                  <td><strong>Місце у стандарті</strong></td>
+                  <td>Розділ 2.6 «Resources Performance Domain» (с. 79–92 PMBOK® 8th Edition); одна із 7 сфер виконання разом із Врядуванням, Змістом, Розкладом, Фінансами, Зацікавленими сторонами та Ризиками</td>
+                </tr>
+                <tr>
+                  <td><strong>Навчальна мета</strong></td>
+                  <td>Сформувати практичні навички планування, оцінювання, розподілу й контролю людських та матеріально-технічних ресурсів у виробничих проєктах (модернізація дільниць, запуск нової лінії)</td>
+                </tr>
+                <tr>
+                  <td><strong>Професійні компетентності</strong></td>
+                  <td>Розрізнення ресурсів за RBS, застосування матриці RACI і VRIO, розрахунок OEE та коефіцієнта утилізації, вибір між Resource Leveling і Resource Smoothing</td>
+                </tr>
+                <tr>
+                  <td><strong>Інтеграція з принципами</strong></td>
+                  <td><em>Be an Accountable Leader</em> (відповідальність), <em>Build an Empowered Culture</em> (розширення прав команди), <em>Embed Quality</em> (кваліфіковані кадри й справне обладнання), <em>Integrate Sustainability</em> (Green HRM)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Інтерактивний таймер та розподіл 90 хвилин заняття</h3>
+          <div class="timer-banner">
+            <div>
+              <div class="dossier-meta">Аудиторний секундомір викладача</div>
+              <div id="lecture-timer-display" class="timer-readout">00:00 / 90:00</div>
+            </div>
+            <div class="control-row" style="margin:0;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-timer-toggle" onclick="toggleLectureTimer()">Старт таймера</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetLectureTimer()">Скинути на 00:00</button>
+            </div>
+          </div>
+
+          <div id="timing-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </section>
+
+        <!-- SECTION 2: KEY CONCEPTS -->
+        <section id="sec-concepts" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 02</span>
+              <span class="dossier-meta">Section 2.6.1 • VRIO • Green HRM • Безпека та етика</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Ключові концепції: люди, виробничі активи, VRIO та сталий розвиток</h2>
+          <p class="section-lead">
+            Ефективність виробничого проєкту залежить від уміння поєднати два принципово різні контури управління: мотивацію і розвиток команди з точним обліком верстатного парку, сировини та цифрових систем.
+          </p>
+
+          <div class="two-col-grid">
+            <div class="figure-card">
+              <span class="index-num">КОНТУР А / ЛЮДСЬКІ РЕСУРСИ</span>
+              <h3 class="sub-heading" style="margin-top:0;">Команда проєкту (Human Resources)</h3>
+              <p>Особи з призначеними ролями та відповідальністю, які спільно працюють над досягненням мети. Включають як постійний цеховий персонал, так і залучених спеціалістів.</p>
+              <ul class="editorial-list">
+                <li><strong>Виробничий склад:</strong> оператори верстатів із ЧПК, технологи-програмісти, слюсарі-ремонтники, налагоджувальники, контролери ВТК.</li>
+                <li><strong>Форми керівництва:</strong> централізоване (лінійне підпорядкування майстру/начальнику цеху) або децентралізоване самоорганізоване (у крос-функціональних групах).</li>
+                <li><strong>Залучення до планування:</strong> участь операторів і налагоджувальників в оцінюванні трудомісткості зміцнює їхню прихильність результату.</li>
+              </ul>
+            </div>
+
+            <div class="figure-card">
+              <span class="index-num">КОНТУР Б / МАТЕРІАЛЬНІ Й ВІРТУАЛЬНІ</span>
+              <h3 class="sub-heading" style="margin-top:0;">Фізичні та віртуальні ресурси</h3>
+              <p>Усі нелюдські активи, необхідні для виконання робіт: від токарних верстатів і заготовок до програмних ліцензій та тестових середовищ.</p>
+              <ul class="editorial-list">
+                <li><strong>Фізичні й матеріальні:</strong> верстати з ЧПК, кран-балки, оснастка, твердосплавний інструмент, листовий метал, СОР, виробничі площі, фундаменти.</li>
+                <li><strong>Віртуальні активи:</strong> ліцензії CAD/CAM, системи MES/ERP, постпроцесори керуючих програм, цифрові двійники дільниці, хмарні репозиторії креслень.</li>
+                <li><strong>Управління ланцюгом:</strong> потребує точних даних про поточний та майбутній попит, конфігурацію й графіки постачання.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Ієрархія ресурсів (RBS — Figure 4-4) у машинобудівному цеху</h3>
+          <p>Для структурованого обліку застосовується Ієрархічна структура ресурсів (Resource Breakdown Structure). Відфільтруйте приклади цехових позицій за категоріями:</p>
+
+          <div class="control-row" id="rbs-filters">
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="filterRbs('all', this)">Усі категорії</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterRbs('personnel', this)">Персонал (Personnel)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterRbs('material', this)">Матеріали (Material)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterRbs('equipment', this)">Обладнання та ПЗ (Equipment &amp; Virtual)</button>
+          </div>
+          <div id="rbs-cards" class="card-grid"></div>
+
+          <h3 class="sub-heading">Керівник проєкту vs Ресурсний (цеховий) менеджер</h3>
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>Керівник проєкту (Project Manager)</th>
+                  <th>Ресурсний / цеховий менеджер (Resource Manager)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Зона відповідальності</strong></td>
+                  <td>Інтеграція всіх сфер виконання, досягнення цілей проєкту в межах терміну, бюджету та якості</td>
+                  <td>Управління пулом кадрів або обладнання функціонального підрозділу (начальник цеху, головний механік)</td>
+                </tr>
+                <tr>
+                  <td><strong>Повноваження у матриці</strong></td>
+                  <td>Часто не має прямого адміністративного контролю над добором робітників; впливає через переговори</td>
+                  <td>Затверджує графіки змін, відпусток, тарифікацію, передає персонал на проєкт за колективним договором</td>
+                </tr>
+                <tr>
+                  <td><strong>Фокус роботи з командою</strong></td>
+                  <td>Формування команди, мотивація, зворотний зв'язок, усунення перешкод, етична культура</td>
+                  <td>Підтримка кваліфікації, атестація за розрядами, технічний стан обладнання та рівномірність завантаження цеху</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Аналіз стратегічної цінності ресурсів за моделлю VRIO (Resource-Based View)</h3>
+          <p>У процесі <em>Plan Resource Management</em> стандарт PMBOK 8th пропонує використовувати ресурсно-орієнтований підхід (Resource-Based View) та модель <strong>VRIO</strong> (Value, Rarity, Imitability, Organization). Оберіть цеховий ресурс або протестуйте власну комбінацію критеріїв:</p>
+
+          <div class="figure-card">
+            <div class="control-row" id="vrio-presets" style="margin-top:0;">
+              <button type="button" class="btn btn-secondary btn-sm is-active" onclick="loadVrioPreset(0, this)">5-осьовий центр ЧПК + база постпроцесорів</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadVrioPreset(1, this)">Налагоджувальник 6-го розряду (дефіцитний)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadVrioPreset(2, this)">Серійний токарний верстат 16К20</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadVrioPreset(3, this)">MES-система без навчених майстрів</button>
+            </div>
+
+            <div class="vrio-grid" id="vrio-toggles">
+              <button type="button" class="vrio-toggle is-yes" data-key="v" onclick="toggleVrioKey('v')">
+                <span class="vrio-letter">V — Цінність</span>
+                <span class="dossier-meta" id="vrio-status-v">ТАК: знижує брак і час</span>
+              </button>
+              <button type="button" class="vrio-toggle is-yes" data-key="r" onclick="toggleVrioKey('r')">
+                <span class="vrio-letter">R — Рідкісність</span>
+                <span class="dossier-meta" id="vrio-status-r">ТАК: мало у конкурентів</span>
+              </button>
+              <button type="button" class="vrio-toggle is-yes" data-key="i" onclick="toggleVrioKey('i')">
+                <span class="vrio-letter">I — Неповторність</span>
+                <span class="dossier-meta" id="vrio-status-i">ТАК: складно скопіювати</span>
+              </button>
+              <button type="button" class="vrio-toggle is-yes" data-key="o" onclick="toggleVrioKey('o')">
+                <span class="vrio-letter">O — Організація</span>
+                <span class="dossier-meta" id="vrio-status-o">ТАК: процеси інтегровані</span>
+              </button>
+            </div>
+
+            <div id="vrio-diagnosis" class="aside-box" style="margin-bottom:0;"></div>
+          </div>
+
+          <h3 class="sub-heading">Green HRM, охорона праці, лідерство та етика</h3>
+          <div class="card-grid">
+            <div class="figure-card">
+              <span class="tag tag-positive">Green HRM і сталий розвиток</span>
+              <h4 style="margin:var(--space-sm) 0 var(--space-xs) 0;">Екологічне управління ресурсами</h4>
+              <p style="margin:0; font-size:0.9375rem;">
+                Інструмент <em>Green human resource management</em> у PMBOK 8th поєднує підбір і навчання кадрів зі зниженням екологічного сліду: рециклінг металевої стружки та СОР, оптимізація режимів різання для економії кВт·год, включення показників CO₂ у WBS і зміст робіт.
+              </p>
+            </div>
+
+            <div class="figure-card">
+              <span class="tag tag-warning">Безпека праці (OHS)</span>
+              <h4 style="margin:var(--space-sm) 0 var(--space-xs) 0;">Виробнича безпека та допуски</h4>
+              <p style="margin:0; font-size:0.9375rem;">
+                Фізичні ресурси (крани, високошвидкісні шпинделі до 12 000 об/хв) вимагають жорсткого дотримання інструктажів, процедур блокування енергії (LOTO), наявності ЗІЗ та ергономіки робочого місця. Економія на безпеці є порушенням принципів якості та етики.
+              </p>
+            </div>
+
+            <div class="figure-card">
+              <span class="tag tag-slate">Лідерство і доброчесність</span>
+              <h4 style="margin:var(--space-sm) 0 var(--space-xs) 0;">9 ознак сильної команди</h4>
+              <p style="margin:0; font-size:0.9375rem;">
+                За п. 2.6.2.4.2 високоефективну команду формують: відкрита комунікація, спільне розуміння мети, спільне володіння результатом, довіра, колаборація, адаптивність, стійкість до збоїв, делегування автономії та визнання заслуг (Recognition Plan).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PROCESSES, RACI & COMPETENCY MAP -->
+        <section id="sec-processes" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 03</span>
+              <span class="dossier-meta">Section 2.6.2 • Table 2-1 • RACI та карта компетенцій</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Процеси сфери «Ресурси» у розрізі фокус-зон PMBOK 8th Edition</h2>
+          <p class="section-lead">
+            40 недирективних процесів PMBOK 8th згруповані у 5 фокус-зон (Initiating, Planning, Executing, Monitoring &amp; Controlling, Closing). Сфера «Ресурси» охоплює 5 ключових процесів у трьох активних фокус-зонах.
+          </p>
+
+          <p>Натисніть на будь-який процес нижче, щоб дослідити його Входи, Інструменти й методи (ITTO) та виробничий приклад у цеху:</p>
+
+          <div class="process-flow" id="process-selector"></div>
+          <div class="figure-card" id="process-detail-panel"></div>
+
+          <h3 class="sub-heading">Інтерактивна матриця відповідальності RACI (Цех № 2)</h3>
+          <p>
+            Матриця призначення відповідальності (RAM / RACI) — базовий інструмент процесу <em>Plan Resource Management</em>. Позначення: <strong>R</strong> (Responsible — виконавець), <strong>A</strong> (Accountable — єдиний відповідальний за приймання, рівно 1 на рядок!), <strong>C</strong> (Consulted — консультує), <strong>I</strong> (Informed — інформується). Клікайте по клітинках для моделювання або перевірте правило RACI:
+          </p>
+
+          <div class="control-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="validateRaci()">Перевірити правило RACI</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetRaciStandard()">Відновити еталонну матрицю</button>
+          </div>
+          <div id="raci-validation-msg" class="aside-box" style="display:none;"></div>
+
+          <div class="table-wrap">
+            <table class="dossier-table" id="raci-table">
+              <thead>
+                <tr>
+                  <th>Етап / Робота проєкту в цеху</th>
+                  <th>Керівник проєкту</th>
+                  <th>Начальник цеху (RM)</th>
+                  <th>Головний технолог</th>
+                  <th>Бригадир налагодж.</th>
+                  <th>Відділ постач.</th>
+                  <th>Інженер з ОП</th>
+                </tr>
+              </thead>
+              <tbody id="raci-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Карта компетенцій персоналу та чотири виміри ролі</h3>
+          <p>
+            У Плані управління ресурсами (Section 4) кожна позиція описується через 4 елементи: <strong>Role</strong> (функція), <strong>Authority</strong> (право приймати рішення й підписувати допуски), <strong>Responsibility</strong> (обов'язки) та <strong>Competence</strong> (навички й спроможність). Якщо компетенцій бракує, це створює прямий ризик — ініціюється навчання, найм або зміна графіка.
+          </p>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Працівник цеху</th>
+                  <th>Токарна обробка ЧПК</th>
+                  <th>CAM-програмування</th>
+                  <th>Налагодження гідросистем</th>
+                  <th>Метрологія / ВТК</th>
+                  <th>Охорона праці (LOTO)</th>
+                  <th>Діагноз і дія (Competency Gap)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Коваленко О. (6 розряд)</strong></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-slate">3 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-slate">3 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td>Наставник дільниці; допуск до пусконалагодження</td>
+                </tr>
+                <tr>
+                  <td><strong>Мельник І. (4 розряд)</strong></td>
+                  <td class="num-cell"><span class="tag tag-slate">3 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-error">1 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-warning">2 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-slate">3 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td><span class="tag tag-error">Дефіцит CAM</span> — 32 год інтенсиву до Тижня 6</td>
+                </tr>
+                <tr>
+                  <td><strong>Савченко П. (технолог)</strong></td>
+                  <td class="num-cell"><span class="tag tag-warning">2 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-warning">2 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-slate">3 / 4</span></td>
+                  <td>Ведучий CAM-розробник постпроцесорів</td>
+                </tr>
+                <tr>
+                  <td><strong>Бондар Т. (майстер ВТК)</strong></td>
+                  <td class="num-cell"><span class="tag tag-warning">2 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-warning">2 / 4</span></td>
+                  <td class="num-cell"><span class="tag">1 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td class="num-cell"><span class="tag tag-positive">4 / 4</span></td>
+                  <td>Приймання першої промислової партії деталей</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4: TAILORING & AI -->
+        <section id="sec-tailoring" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 04</span>
+              <span class="dossier-meta">Section 2.6.3 • Section 3 • Appendix X3 (AI)</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Міркування щодо адаптації (Tailoring) та прогнозування із ШІ</h2>
+          <p class="section-lead">
+            Універсального шаблону не існує: за розділом 3 PMBOK 8th команда проходить 4 кроки адаптації — вибір підходу, налаштування під організацію, підлаштування під конкретний проєкт і постійне вдосконалення.
+          </p>
+
+          <h3 class="sub-heading">Фактори середовища підприємства (EEFs) і активи процесів (OPAs)</h3>
+          <div class="two-col-grid">
+            <div class="aside-box" style="margin:0;">
+              <div class="aside-box-title">Внутрішні EEFs (Enterprise Environmental Factors)</div>
+              <ul class="editorial-list" style="margin-bottom:0;">
+                <li><strong>Культура і структура:</strong> цехова ієрархія, колективні договори, профспілки, кодекс етики.</li>
+                <li><strong>Інфраструктура та ІТ:</strong> пропускна здатність енергомереж цеху, MES/ERP-системи, системи контролю доступу.</li>
+                <li><strong>Доступність і спроможність:</strong> поточна укомплектованість змін, кваліфікаційні розряди, дефіцит верстатників на ринку праці регіону.</li>
+                <li><strong>Фінансова спроможність:</strong> ліміти CapEx та доступ до кредитних чи лізингових програм.</li>
+              </ul>
+            </div>
+            <div class="aside-box" style="margin:0;">
+              <div class="aside-box-title">Активи процесів організації (OPAs)</div>
+              <ul class="editorial-list" style="margin-bottom:0;">
+                <li><strong>Політики та регламенти PMO:</strong> процедури допуску до небезпечних робіт, стандарти атестації, типові контракти закупівлі обладнання.</li>
+                <li><strong>Бази знань (Knowledge Repositories):</strong> реєстр уроків (Lessons Learned) попередніх модернізацій, нормативи трудомісткості, архіви дефектів і браку.</li>
+                <li><strong>Адаптація шаблонів:</strong> цехові чеклисти безпеки й карти компетенцій, що уточнюються під конкретну марку верстатів.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Вибір підходу: Предиктивний vs Гібридний / Agile у виробництві</h3>
+          <div class="control-row">
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectApproach('predictive', this)">Предиктивний (Waterfall)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectApproach('hybrid', this)">Гібридний / Agile-контур</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectApproach('teams', this)">Колоковані vs Віртуальні команди</button>
+          </div>
+          <div id="tailoring-approach-panel" class="figure-card"></div>
+
+          <h3 class="sub-heading">Симулятор ШІ-прогнозування ресурсів (Predictive Analytics, Appendix X3)</h3>
+          <p>
+            У процесі <em>Estimate Resources</em> PMBOK 8th прямо вказує на <em>Artificial Intelligence</em> та <em>Predictive Analytics</em>. Налаштуйте параметри виробничої програми цеху, щоб оцінити ефект ШІ-аналітики (предиктивне обслуговування шпинделів і балансування змін) на потребу в налагоджувальниках і ризик простоїв:
+          </p>
+
+          <div class="figure-card">
+            <div class="card-grid" style="margin-top:0;">
+              <div class="field-group">
+                <label class="field-label" for="ai-batches">
+                  <span>Складних партій на місяць</span>
+                  <span id="ai-batches-val" class="num-cell">18 партій</span>
+                </label>
+                <input type="range" id="ai-batches" min="8" max="32" value="18" oninput="updateAiSim()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ai-wear">
+                  <span>Коефіцієнт зносу та переналагоджень</span>
+                  <span id="ai-wear-val" class="num-cell">1.25x</span>
+                </label>
+                <input type="range" id="ai-wear" min="80" max="170" value="125" oninput="updateAiSim()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ai-level">
+                  <span>Рівень впровадження ШІ-аналітики (%)</span>
+                  <span id="ai-level-val" class="num-cell">60%</span>
+                </label>
+                <input type="range" id="ai-level" min="0" max="100" value="60" oninput="updateAiSim()">
+              </div>
+            </div>
+
+            <div class="kpi-strip" style="margin-top:var(--space-md);">
+              <div class="aside-box" style="margin:0;">
+                <div class="aside-box-title">Потрібні людино-години налагодження</div>
+                <div id="ai-out-hours" class="num-cell" style="font-size:1.5rem; font-weight:600;">—</div>
+              </div>
+              <div class="aside-box" style="margin:0;">
+                <div class="aside-box-title">Прогноз позапланового простою</div>
+                <div id="ai-out-downtime" class="num-cell" style="font-size:1.5rem; font-weight:600;">—</div>
+              </div>
+              <div class="aside-box" style="margin:0;">
+                <div class="aside-box-title">Рекомендований штат зміни</div>
+                <div id="ai-out-staff" class="num-cell" style="font-size:1.5rem; font-weight:600;">—</div>
+              </div>
+            </div>
+
+            <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:var(--space-md) 0 0 0;">
+              <strong>Принцип Appendix X3 (Human-in-the-loop):</strong> чим складніше й ризикованіше рішення (наприклад, атестація чи депреміювання працівника), тим вищим має бути нагляд людини. ШІ прогнозує й рекомендує — фінальне рішення та етична відповідальність залишаються за керівником проєкту.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 5: INTERACTIONS WITH OTHER DOMAINS -->
+        <section id="sec-interactions" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 05</span>
+              <span class="dossier-meta">Section 2.6.4 • Розклад • Фінанси • Ризики • Врядування</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Взаємодія сфери «Ресурси» з іншими доменами виконання</h2>
+          <p class="section-lead">
+            Ресурсні рішення не існують у вакуумі: перевантаження одного налагоджувальника або затримка постачання інструменту миттєво змінюють критичний шлях розкладу, бюджет і профіль ризиків.
+          </p>
+
+          <h3 class="sub-heading">Інтеграція зі сферою «Розклад»: Resource Leveling vs Resource Smoothing</h3>
+          <p>
+            Коли кілька цехових робіт одночасно вимагають одного й того самого дефіцитного ресурсу (наприклад, <strong>ліміт = 2 налагоджувальники ЧПК на добу</strong>), менеджер застосовує один із двох методів оптимізації ресурсів. Перемикайте режими нижче, щоб побачити різницю в гістограмі завантаження та тривалості проєкту:
+          </p>
+
+          <div class="control-row">
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="setOptMode('base', this)">1. Базовий план (Перевантаження)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setOptMode('smoothing', this)">2. Resource Smoothing (Згладжування)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setOptMode('leveling', this)">3. Resource Leveling (Вирівнювання)</button>
+          </div>
+
+          <div class="chart-frame">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <strong id="opt-chart-title" style="font-family:var(--font-headline); font-size:1.15rem;">Базовий план: пік перевантаження у дні 3–4</strong>
+                <div id="opt-chart-sub" class="dossier-meta">Червона пунктирна лінія = доступний ліміт цеху (2 налагоджувальники/день)</div>
+              </div>
+              <div id="opt-duration-badge" class="tag tag-error">Критичний шлях: 10 днів • Пік: 4 фахівці</div>
+            </div>
+            <div id="opt-svg-container"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Критерій порівняння</th>
+                  <th>Resource Leveling (Вирівнювання ресурсів)</th>
+                  <th>Resource Smoothing (Згладжування ресурсів)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Головна мета</strong></td>
+                  <td>Усунути всі перевантаження, суворо вкластися в наявний ліміт ресурсів</td>
+                  <td>Зробити профіль використання ресурсів рівномірнішим, не порушуючи дедлайн</td>
+                </tr>
+                <tr>
+                  <td><strong>Межі перенесення робіт</strong></td>
+                  <td>Будь-які роботи, включно з роботами критичного шляху</td>
+                  <td>Лише роботи, що мають вільний або загальний резерв часу (Float / Slack)</td>
+                </tr>
+                <tr>
+                  <td><strong>Вплив на критичний шлях</strong></td>
+                  <td><strong>Може змінювати й подовжувати</strong> критичний шлях (Resource-Leveled Critical Path)</td>
+                  <td><strong>Ніколи не змінює</strong> критичний шлях і дату завершення проєкту</td>
+                </tr>
+                <tr>
+                  <td><strong>Виробничий приклад</strong></td>
+                  <td>Перенесення монтажу другого верстата на 3 дні, бо в цеху фізично є лише 1 бригада стропальників</td>
+                  <td>Зсув фарбування захисних кожухів у межах 2-денного резерву, щоб розвантажити майстра у піковий день</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Зв'язки зі сферами «Фінанси», «Ризики» та «Врядування»</h3>
+          <div class="card-grid">
+            <div class="figure-card">
+              <span class="index-num">ФІНАНСИ (FINANCE)</span>
+              <h4 style="margin:var(--space-xs) 0;">ФОП, CapEx/OpEx та амортизація</h4>
+              <p style="font-size:0.9375rem; margin:0;">
+                <em>Estimate Resources</em> є базою для <em>Estimate Costs</em>. Придбання верстата ЧПК — це капітальні інвестиції (<strong>CapEx</strong>) з подальшою амортизацією, тоді як зарплата команди, надурочні (коефіцієнт 1.5–2.0×), оренда спецтехніки та сервісні контракти — операційні витрати (<strong>OpEx</strong>). Дефіцит ресурсів змушує залучати резерв на непередбачені витрати (Contingency Reserve).
+              </p>
+            </div>
+            <div class="figure-card">
+              <span class="index-num">РИЗИКИ (RISK)</span>
+              <h4 style="margin:var(--space-xs) 0;">Дефіцит кадрів і альтернативні заміни</h4>
+              <p style="font-size:0.9375rem; margin:0;">
+                Звільнення ключового технолога, поломка шпинделя чи зрив постачання оснастки — топові виробничі ризики. PMBOK 8th (п. 2.6.2.3) дозволяє призначати альтернативні ресурси з іншою компетенцією або вартістю лише за умови явного визнання ризиків та дотримання технічних нормативів.
+              </p>
+            </div>
+            <div class="figure-card">
+              <span class="index-num">ВРЯДУВАННЯ (GOVERNANCE)</span>
+              <h4 style="margin:var(--space-xs) 0;">Make-or-Buy та контроль змін</h4>
+              <p style="font-size:0.9375rem; margin:0;">
+                У процесі <em>Plan Sourcing Strategy</em> керівництво вирішує: виготовляти нестандартну оснастку власним інструментальним цехом (Make) чи замовляти на аутсорсинг (Buy). Конкуренція між проєктами за спільні заводські ресурси регулюється пріоритетами портфеля та Радою з контролю змін (CCB).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: CHECK RESULTS & OEE CALCULATOR -->
+        <section id="sec-metrics" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 06</span>
+              <span class="dossier-meta">Section 2.6.5 • Table 2-10 • OEE та KPI виробництва</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Перевірка результатів (Table 2-10) та виробничі KPI</h2>
+          <p class="section-lead">
+            За стандартом PMBOK 8th діяльність у сфері «Ресурси» вважається успішною лише тоді, коли вона забезпечує вимірювані результати. Для машинобудівного виробництва ці результати контролюються через OEE, утилізацію та показники стабільності персоналу.
+          </p>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Очікуваний результат (Table 2-10 PMBOK 8th)</th>
+                  <th>Метод перевірки / Виробничий KPI</th>
+                  <th>Цільовий орієнтир у цеху</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Спільне володіння проєктом (Shared ownership)</strong></td>
+                  <td>Опитування, дотримання змінних завдань, участь у щоденних нарадах</td>
+                  <td>100% команди розуміють цілі й власну зону відповідальності</td>
+                </tr>
+                <tr>
+                  <td><strong>Високоефективна команда (High-performing team)</strong></td>
+                  <td>Рівень довіри, колаборація, індекс залученості, своєчасне визнання</td>
+                  <td>Плинність кадрів &lt; 8–10% на рік</td>
+                </tr>
+                <tr>
+                  <td><strong>Ефективна утилізація ресурсів (Utilization)</strong></td>
+                  <td>Коефіцієнт утилізації = (Продуктивний час / Доступний фонд) × 100%</td>
+                  <td>75–85% (понад 90% веде до вигорання і зносу)</td>
+                </tr>
+                <tr>
+                  <td><strong>Прийнятний відсоток простоїв (Downtime %)</strong></td>
+                  <td>Час простою через ремонти, очікування заготовок, переналагодження</td>
+                  <td>Позапланові простої ≤ 5% фонду часу</td>
+                </tr>
+                <tr>
+                  <td><strong>Продуктивність команди та обладнання</strong></td>
+                  <td>Загальна ефективність обладнання <strong>OEE</strong>; нормо-години / випуск деталей</td>
+                  <td>OEE ≥ 85% (рівень World Class)</td>
+                </tr>
+                <tr>
+                  <td><strong>Ефективність фізичних/віртуальних ресурсів</strong></td>
+                  <td>Рівень браку та переробок (Scrap &amp; Rework), витрати інструменту</td>
+                  <td>Брак ≤ 1.5%, дотримання нормативів ОП = 100%</td>
+                </tr>
+                <tr>
+                  <td><strong>Управління закупівлями ресурсів</strong></td>
+                  <td>OTIF (On-Time In-Full) постачання комплектуючих і оснастки</td>
+                  <td>OTIF ≥ 95% за графіком</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            OEE = Доступність (Availability) × Продуктивність (Performance) × Якість (Quality)<br>
+            де Availability = (Плановий час − Простої) / Плановий час; Performance = Фактичний темп / Проєктний темп; Quality = Придатні деталі / Усього виготовлено
+          </div>
+
+          <h3 class="sub-heading">Інтерактивний калькулятор OEE та утилізації ресурсів дільниці</h3>
+          <div class="figure-card">
+            <div class="control-row" id="oee-presets" style="margin-top:0;">
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="old" onclick="loadOeePreset('old', this)">Старий верстат (1992 р.)</button>
+              <button type="button" class="btn btn-secondary btn-sm is-active" data-preset="rampup" onclick="loadOeePreset('rampup', this)">Новий ЧПК (етап освоєння)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="worldclass" onclick="loadOeePreset('worldclass', this)">Цільовий стан (World Class)</button>
+            </div>
+
+            <div class="two-col-grid">
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="field-group">
+                  <label class="field-label" for="oee-shift">
+                    <span>Плановий фонд зміни (хв)</span>
+                    <span id="oee-shift-val" class="num-cell">480 хв</span>
+                  </label>
+                  <input type="range" id="oee-shift" min="360" max="720" step="30" value="480" oninput="calcOee()" onchange="persistState()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="oee-downtime">
+                    <span>Сумарні простої (переналагодження + збої, хв)</span>
+                    <span id="oee-downtime-val" class="num-cell">72 хв</span>
+                  </label>
+                  <input type="range" id="oee-downtime" min="0" max="240" step="6" value="72" oninput="calcOee()" onchange="persistState()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="oee-perf">
+                    <span>Продуктивність (% від паспортної швидкості)</span>
+                    <span id="oee-perf-val" class="num-cell">88%</span>
+                  </label>
+                  <input type="range" id="oee-perf" min="50" max="100" step="1" value="88" oninput="calcOee()" onchange="persistState()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="oee-qual">
+                    <span>Якість (частка придатних деталей без браку, %)</span>
+                    <span id="oee-qual-val" class="num-cell">95%</span>
+                  </label>
+                  <input type="range" id="oee-qual" min="70" max="100" step="0.5" value="95" oninput="calcOee()" onchange="persistState()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="oee-staff-util">
+                    <span>Коефіцієнт завантаження операторів зміни (%)</span>
+                    <span id="oee-staff-util-val" class="num-cell">82%</span>
+                  </label>
+                  <input type="range" id="oee-staff-util" min="45" max="105" step="1" value="82" oninput="calcOee()" onchange="persistState()">
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="aside-box" style="margin:0;">
+                  <div class="aside-box-title">Інтегральний показник OEE</div>
+                  <div id="oee-total-readout" class="num-cell" style="font-size:2.25rem; font-weight:700; color:var(--secondary);">71.1%</div>
+                  <div id="oee-verdict" style="margin-top:var(--space-xs); font-weight:600;"></div>
+                </div>
+
+                <div id="oee-bars-svg"></div>
+
+                <div id="oee-util-box" class="aside-box" style="margin:0;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: CASE STUDY, QUIZ & GLOSSARY -->
+        <section id="sec-case" class="lecture-section">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">Розділ 07</span>
+              <span class="dossier-meta">Виробничий кейс • Контроль знань • Глосарій</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Практичний кейс: модернізація цеху № 2 заводу «ПромПрилад»</h2>
+          <p class="section-lead">
+            Застосуємо теорію PMBOK® 8th Edition до реальної виробничої задачі: заміна 4 застарілих токарних верстатів на 2 багатоосьові обробні центри ЧПК без зупинки поточного випуску деталей.
+          </p>
+
+          <div class="figure-card">
+            <span class="index-num">ПАСПОРТ ПРОЄКТУ МОДЕРНІЗАЦІЇ</span>
+            <div class="card-grid" style="margin-bottom:0;">
+              <div>
+                <strong>Обсяг (Scope):</strong> демонтаж 4 верстатів 16К20, заливка віброізольованих фундаментів, монтаж 2 центрів з ЧПК, інтеграція в CAM/MES, атестація 4 операторів.
+              </div>
+              <div>
+                <strong>Бюджет та термін:</strong> CapEx 14,2 млн грн (обладнання + монтаж), OpEx 480 тис. грн (навчання й оснастка). Термін: 16 тижнів (предиктивно-гібридний цикл).
+              </div>
+              <div>
+                <strong>Ресурсні обмеження:</strong> 1 сертифікований налагоджувальник 6-го розряду замість 2; спільний мостовий кран 10 т; затримка імпортного постачання оснастки.
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Тренажер управлінських рішень (3 критичні ситуації з цеху)</h3>
+          <p>Оберіть управлінське рішення для кожної проблемної ситуації проєкту та перевірте його відповідність стандарту PMBOK 8th:</p>
+          <div id="case-scenarios" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+
+          <h3 class="sub-heading">Блок контрольних запитань (Самоперевірка 8/8)</h3>
+          <p>Дайте відповіді на 8 запитань для перевірки засвоєння теми. Прогрес і бал автоматично зберігаються:</p>
+          <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+          <div class="control-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Пройти тест повторно</button>
+            <span id="quiz-summary-inline" class="num-cell" style="font-weight:600; color:var(--secondary);"></span>
+          </div>
+
+          <h3 class="sub-heading">Глосарій термінів (PMBOK 8th Edition + організація виробництва)</h3>
+          <div class="two-col-grid" style="align-items:end; margin-bottom:var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="glossary-search">Пошук за терміном або описом</label>
+              <input type="text" id="glossary-search" class="text-input" placeholder="Наприклад: Leveling, VRIO, OEE, RACI..." oninput="renderGlossary()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="glossary-cat">Фільтр за категорією</label>
+              <select id="glossary-cat" class="select-input" onchange="renderGlossary()">
+                <option value="all">Усі категорії</option>
+                <option value="pmbok">Стандарти й процеси PMBOK 8th</option>
+                <option value="prod">Виробничі метрики та інструменти</option>
+                <option value="tailoring">Адаптація, команди та ШІ</option>
+              </select>
+            </div>
+          </div>
+          <div id="glossary-grid" class="card-grid"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="portal-footer">
+          <p style="margin:0 0 var(--space-xs) 0;">
+            <strong>Джерельна база:</strong> Project Management Institute (PMI). <em>A Guide to the Project Management Body of Knowledge (PMBOK® Guide) — Eighth Edition</em> (2025): Section 2.6 «Resources Performance Domain», Section 3 «Tailoring», Section 4 «Artifacts», Section 5 «Tools and Techniques», Appendix X3 «Artificial Intelligence».
+          </p>
+          <p style="margin:0;">
+            Навчальний ресурс підготовлено для викладання фаховим молодшим бакалаврам 3 курсу ОПП «Організація виробництва» (спеціальність 073 «Менеджмент»).
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODELS (Using backtick template literals for Ukrainian apostrophes)
+    // =========================================================================
+
+    const TIMING_DATA = [
+      {
+        id: `t1`,
+        range: `00–10 хв`,
+        mins: 10,
+        title: `Організаційний вступ, паспорт теми та зв'язок із системою цінностей PMBOK 8th`,
+        detail: `Перевірка готовності групи, місце сфери «Ресурси» серед 7 сфер виконання, зв'язок із 6 принципами управління проєктами.`
+      },
+      {
+        id: `t2`,
+        range: `10–25 хв`,
+        mins: 15,
+        title: `Ключові концепції: люди vs активи, ролі PM і цехового менеджера, VRIO, Green HRM, ОП`,
+        detail: `Розбір структури RBS, аналіз стратегічних ресурсів за моделлю VRIO, екологічні практики та вимоги безпеки праці на верстатах ЧПК.`
+      },
+      {
+        id: `t3`,
+        range: `25–42 хв`,
+        mins: 17,
+        title: `5 процесів сфери «Ресурси» у фокус-зонах, матриця RACI та карта компетенцій`,
+        detail: `Планування, оцінювання, придбання, керівництво командою та контроль. Практична валідація RACI та виявлення прогалин у навичках.`
+      },
+      {
+        id: `t4`,
+        range: `42–55 хв`,
+        mins: 13,
+        title: `Адаптація (Tailoring): EEFs/OPAs, вибір підходу, віртуальні команди та ШІ`,
+        detail: `Предиктивний vs гібридний підхід на заводі, робота з віддаленими CAM-програмістами, предиктивна аналітика ШІ й етичні рамки.`
+      },
+      {
+        id: `t5`,
+        range: `55–68 хв`,
+        mins: 13,
+        title: `Взаємодія з іншими доменами: Leveling vs Smoothing, фінанси, ризики, врядування`,
+        detail: `Порівняння методів оптимізації розкладу на гістограмі, ФОП і CapEx/OpEx, заміна ресурсів при ризиках і рішення Make-or-Buy.`
+      },
+      {
+        id: `t6`,
+        range: `68–78 хв`,
+        mins: 10,
+        title: `Перевірка результатів (Table 2-10) та калькуляція OEE, утилізації й плинності`,
+        detail: `Розбір 7 контрольних результатів стандарту та моделювання показників ефективності цеху в інтерактивному калькуляторі OEE.`
+      },
+      {
+        id: `t7`,
+        range: `78–90 хв`,
+        mins: 12,
+        title: `Виробничий кейс заводу «ПромПрилад», бліц-тестування та підбиття підсумків`,
+        detail: `Вирішення 3 кризових ситуацій модернізації цеху № 2, проходження тесту самоперевірки, завдання на практичну роботу.`
+      }
+    ];
+
+    const RBS_ITEMS = [
+      { cat: `personnel`, role: `Оператор верстата ЧПК (4–5 розряд)`, group: `Персонал`, desc: `Веде серійну обробку, контролює розміри за картою ВТК, виконує щоденне ТО.` },
+      { cat: `personnel`, role: `Налагоджувальник-технолог (6 розряд)`, group: `Персонал`, desc: `Налагоджує нульові точки, прив'язки інструменту й впроваджує нові керуючі програми.` },
+      { cat: `personnel`, role: `Інженер з охорони праці`, group: `Персонал`, desc: `Контролює допуски, заземлення, процедури LOTO та вимірювання рівня шуму й вібрації.` },
+      { cat: `material`, role: `Поковки сталі 40Х та алюмінієві плити`, group: `Матеріали`, desc: `Основна сировина для дослідної та промислової партії корпусів редукторів.` },
+      { cat: `material`, role: `Твердосплавні пластини й СОР`, group: `Матеріали`, desc: `Витратний різальний інструмент та мастильно-охолоджувальна рідина замкненого циклу.` },
+      { cat: `equipment`, role: `5-осьовий обробний центр з ЧПК`, group: `Обладнання`, desc: `Високоточне обладнання; потребує фундаменту, підведення 380В та стисненого повітря.` },
+      { cat: `equipment`, role: `Ліцензії CAM/MES + постпроцесор`, group: `Віртуальні активи`, desc: `Програмне забезпечення для симуляції траєкторій без зіткнень та збору телеметрії OEE.` },
+      { cat: `equipment`, role: `Мостовий кран-балка (10 т)`, group: `Спільне обладнання`, desc: `Обмежений ресурс, що використовується одночасно кількома прольотами цеху.` }
+    ];
+
+    const VRIO_PRESETS = [
+      {
+        name: `5-осьовий центр ЧПК + власна бібліотека постпроцесорів`,
+        v: true, r: true, i: true, o: true,
+        note: `Сучасне обладнання разом із налагодженими під конкретні сплави програмами та навченою командою дає підприємству тривалу ринкову позицію.`
+      },
+      {
+        name: `Сертифікований налагоджувальник 6-го розряду (дефіцитна навичка)`,
+        v: true, r: true, i: false, o: true,
+        note: `Фахівець дає швидку перевагу, але конкуренти можуть переманити його вищою оплатою. Потрібні мотивація, визнання (Recognition Plan) і передача знань.`
+      },
+      {
+        name: `Серійний універсальний токарний верстат 16К20`,
+        v: true, r: false, i: false, o: true,
+        note: `Верстат виконує корисну роботу (цінність є), але доступний майже на кожному заводі — забезпечує лише конкурентний паритет.`
+      },
+      {
+        name: `Впроваджена MES-система без навчених майстрів і регламентів`,
+        v: true, r: true, i: true, o: false,
+        note: `Навіть дорогий актив не реалізує свій потенціал, якщо процеси цеху (Organization) не перебудовані під роботу з даними.`
+      }
+    ];
+
+    const PROCESSES_DATA = [
+      {
+        id: `plan`,
+        zone: `Planning`,
+        name: `Plan Resource Management`,
+        ua: `Планування управління ресурсами`,
+        summary: `Визначає методи оцінювання, залучення, керівництва та контролю людських, фізичних і віртуальних ресурсів.`,
+        inputs: [`Статут проєкту (Project Charter)`, `Базовий зміст (Scope Baseline)`, `План управління якістю`, `Реєстр зацікавлених сторін`, `EEFs та OPAs підприємства`],
+        tools: [`Матриця відповідальності (RACI / RAM)`, `Організаційна теорія та ієрархічні схеми`, `SWOT-аналіз`, `Green HRM`, `Resource-Based View (VRIO)`],
+        outputs: [`План управління ресурсами`, `Статут команди (Team Charter)`, `Оновлення реєстру ризиків і журналу припущень`],
+        factory: `У цеху № 2 визначаються правила передачі верстатників із серійної дільниці на пусконалагодження, критерії безпеки LOTO та правила взаємодії з підрядником.`
+      },
+      {
+        id: `estimate`,
+        zone: `Planning`,
+        name: `Estimate Resources`,
+        ua: `Оцінювання потреб у ресурсах`,
+        summary: `Розрахунок типу, кількості та характеристик персоналу, обладнання й матеріалів для кожної роботи WBS.`,
+        inputs: [`План управління ресурсами та розкладом`, `Перелік робіт (Activity List)`, `Календарі ресурсів (змінність цеху)`, `Попередні оцінки витрат`],
+        tools: [`Оцінювання знизу вгору (Bottom-up)`, `Аналогове та параметричне оцінювання`, `ШІ (AI) та предиктивна аналітика`, `VR/AR-симуляція розміщення`, `Алгоритм гілок і меж / генетичні алгоритми`],
+        outputs: [`Вимоги до ресурсів (Resource Requirements)`, `Обґрунтування оцінок (Basis of Estimates)`, `Ієрархічна структура ресурсів (RBS)`],
+        factory: `Розрахунок: 240 людино-годин налагодження, 18 т бетону М400 для фундаменту, 2 кранові зміни по 8 год та 3 ліцензії CAM.`
+      },
+      {
+        id: `acquire`,
+        zone: `Executing`,
+        name: `Acquire Resources`,
+        ua: `Придбання / залучення ресурсів`,
+        summary: `Підбір, переговори, контрактування й призначення персоналу, обладнання та цифрових активів на роботи.`,
+        inputs: [`План ресурсів і закупівель`, `Базова вартість (Cost Baseline)`, `Графік та календарі ресурсів`, `Вимоги до ресурсів`],
+        tools: [`Багатокритеріальний аналіз (MCDA)`, `Переговори та вирішення проблем`, `Попереднє призначення (Preassignment)`, `Віртуальні команди`],
+        outputs: [`Призначення команди та фізичних/віртуальних ресурсів`, `Оновлені календарі ресурсів`, `Запити на зміни (Change Requests)`],
+        factory: `Переговори з начальником цеху щодо закріплення налагоджувальника 6-го розряду; залучення віддаленого CAM-інженера; пошук альтернативної оснастки при затримці імпорту.`
+      },
+      {
+        id: `lead`,
+        zone: `Executing`,
+        name: `Lead the Team`,
+        ua: `Керівництво та розвиток команди`,
+        summary: `Наставництво, зворотний зв'язок, побудова довіри, розв'язання конфліктів і формування високоефективної команди.`,
+        inputs: [`Призначення команди та Статут команди`, `Дані про продуктивність виконання`, `Журнал проблем (Issue Log)`, `Карта компетенцій`],
+        tools: [`Емоційний інтелект та активне слухання`, `Коучинг і навчання на робочому місці`, `Медіація конфліктів та ескалація`, `Визнання й нематеріальна мотивація`],
+        outputs: [`Підвищення продуктивності й довіри`, `Зниження плинності кадрів`, `Оновлення реєстру засвоєних уроків`],
+        factory: `Організація спільних ранкових стендапів біля нового ЧПК, парна робота старшого налагоджувальника з молодшими операторами для зняття страху перед новим ПЗ.`
+      },
+      {
+        id: `control`,
+        zone: `Monitoring & Controlling`,
+        name: `Monitor and Control Resourcing`,
+        ua: `Моніторинг і контроль ресурсного забезпечення`,
+        summary: `Забезпечення вчасної наявності фізичних і віртуальних активів, порівняння плану і факту, коригувальні дії.`,
+        inputs: [`Фактичні дані про виконання (Work Performance Data)`, `Призначення фізичних/віртуальних ресурсів`, `Журнал проблем та договори`, `RBS`],
+        tools: [`Аналіз тенденцій та відхилень`, `Теорія обмежень (Theory of Constraints)`, `Картування потоку цінності (VSM)`, `Контрольні карти`, `Переговори та вплив`],
+        outputs: [`Інформація про виконання робіт`, `Запити на зміни`, `Вчасне вивільнення ресурсів`, `Коригувальні дії`],
+        factory: `Щоденний контроль годин роботи кран-балки, виявлення вузького місця на ділянці термообробки, вивільнення підрядника-монтажника одразу після підписання акту.`
+      }
+    ];
+
+    const RACI_ROLES = [`Керівник проєкту`, `Начальник цеху`, `Головний технолог`, `Бригадир налагодж.`, `Відділ постачання`, `Інженер з ОП`];
+    const RACI_DEFAULT = [
+      { task: `1. Погодження ТЗ і вибір моделі ЧПК`, cells: [`A`, `C`, `R`, `C`, `I`, `C`] },
+      { task: `2. Складання графіка переведення робітників`, cells: [`R`, `A`, `I`, `C`, `I`, `I`] },
+      { task: `3. Закупівля верстатів та інструментальних головок`, cells: [`A`, `I`, `C`, `I`, `R`, `I`] },
+      { task: `4. Допуск та інструктаж із безпеки (LOTO)`, cells: [`I`, `A`, `I`, `C`, `I`, `R`] },
+      { task: `5. Налагодження та здача першої партії ВТК`, cells: [`A`, `I`, `C`, `R`, `I`, `I`] }
+    ];
+
+    const APPROACH_CONTENT = {
+      predictive: {
+        badge: `Предиктивний підхід (Predictive / Waterfall)`,
+        desc: `Оптимальний для капітального будівництва фундаментів, підведення силових кабелів 380В, монтажу кранових колій та сертифікації безпеки обладнання, де вимоги стабільні, а вартість пізніх змін критично висока.`,
+        items: [
+          `<strong>Планування ресурсів:</strong> детальний перелік кадрів, годин крана та матеріалів формується на початку проєкту й фіксується в базовому плані.`,
+          `<strong>Стиль лідерства:</strong> більш структурований і директивний контроль, чітка ієрархія підпорядкування та формальні акти приймання етапів (Phase Gates).`,
+          `<strong>Контроль відхилень:</strong> формальний аналіз план/факт за годинами й кошторисом, зміни проходять через Раду з контролю змін (CCB).`
+        ]
+      },
+      hybrid: {
+        badge: `Гібридний / Agile-контур у цеху`,
+        desc: `Найкраще працює на етапі розробки керуючих CAM-програм, підбору режимів різання та пілотних серій деталей, де вимоги уточнюються ітераціями після замірів ВТК.`,
+        items: [
+          `<strong>Структура команди:</strong> самоорганізовані малі групи з фахівців широкого профілю («generalizing specialists» — налагоджувальник + CAM-технолог + контролер).`,
+          `<strong>Інструменти координації:</strong> 15-хвилинні щоденні координаційні наради (Daily coordination meetings) біля верстата й візуальні дошки-радіатори (Information radiators).`,
+          `<strong>Спринт-огляди:</strong> наприкінці кожного 1–2 тижневого циклу демонструється готова пілотна партія деталей і коригується беклог доопрацювань.`
+        ]
+      },
+      teams: {
+        badge: `Колоковані цехові vs Віртуальні інженерні команди`,
+        desc: `Сучасне машинобудування поєднує фізичну присутність у цеху з глобальною цифровою експертизою через хмарні платформи.`,
+        items: [
+          `<strong>Колоковані цехові команди:</strong> оператори, слюсарі та стропальники працюють в одному просторі — миттєвий візуальний контакт, безпека ручних операцій, наставництво «плече до плеча».`,
+          `<strong>Віртуальні команди:</strong> залучення зовнішніх CAD/CAM-розробників, спеціалістів виробника верстата для онлайн-діагностики телеметрії шпинделя та 3D-планування в VR без витрат на відрядження.`,
+          `<strong>Вимога PMBOK 8th:</strong> хмарні сховища креслень і єдиний доступ до актуальних версій програм виключають роботу цеху за застарілими ревізіями.`
+        ]
+      }
+    };
+
+    const OPT_SCENARIOS = {
+      base: {
+        title: `Базовий план: жорстке перевантаження у дні 3–4`,
+        sub: `Критичний шлях = 10 днів. У дні 3 та 4 одночасно заплановано 3 задачі, що вимагають 4 налагоджувальників при ліміті цеху = 2.`,
+        badge: `Критичний шлях: 10 днів • Пік: 4 фахівці (Перевантаження +100%)`,
+        badgeClass: `tag-error`,
+        days: [1, 2, 4, 4, 2, 2, 2, 1, 1, 1],
+        limit: 2,
+        totalDays: 10,
+        note: `Нездійсненний графік: на 3–4 день у цеху фізично не вистачає 2 фахівців. Можливі зрив термінів, понаднормова робота чи брак.`
+      },
+      smoothing: {
+        title: `Resource Smoothing (Згладжування в межах резервів часу)`,
+        sub: `Некритичні роботи (налагодження периферії й калібрування) зсунуто в межах їхнього 2-денного вільного резерву (Float). Термін проєкту НЕ змінився.`,
+        badge: `Критичний шлях: 10 днів (без змін) • Пік знижено до 3`,
+        badgeClass: `tag-warning`,
+        days: [2, 2, 3, 3, 2, 2, 2, 2, 1, 1],
+        limit: 2,
+        totalDays: 10,
+        note: `Дедлайн 10 днів збережено, але залишковий пік у 3 фахівці на дні 3–4 потребує тимчасового залучення 1 зовнішнього спеціаліста або надурочних годин.`
+      },
+      leveling: {
+        title: `Resource Leveling (Вирівнювання під ліміт 2 фахівці)`,
+        sub: `Роботи переплановані так, щоб завантаження жодного дня не перевищувало ліміт у 2 налагоджувальники. Критичний шлях подовжився (RLCP).`,
+        badge: `Критичний шлях: 13 днів (+3 дні) • Пік: 2 (У нормі)`,
+        badgeClass: `tag-positive`,
+        days: [2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1],
+        limit: 2,
+        totalDays: 13,
+        note: `Повна відповідність потужності цеху без перевантаження людей і штрафних тарифів, але дата завершення проєкту змістилася з 10-го на 13-й день.`
+      }
+    };
+
+    const CASE_SCENARIOS = [
+      {
+        id: `c1`,
+        title: `Ситуація 1. Дефіцит налагоджувальників перед пуском 2-го центру ЧПК`,
+        prompt: `На 7–8 тижні монтаж обох верстатів ЧПК збігається з піком замовлень у серійному цеху. Начальник цеху виділяє лише 1 налагоджувальника замість 2, а паралельне налагодження критичне для дедлайну (16 тижнів). Яке рішення відповідає PMBOK 8th?`,
+        options: [
+          { id: `a`, text: `Застосувати Resource Leveling без додаткових витрат — зсунути запуск 2-го верстата на 2 тижні, погодивши зміну терміну через CCB, або залучити сертифікованого налагоджувальника-підрядника на 80 год (Acquire Resources).`, correct: true },
+          { id: `b`, text: `Поставити на пусконалагодження нового 5-осьового центру ЧПК учня 2-го розряду без допуску, щоб зберегти дату в графіку.`, correct: false },
+          { id: `c`, text: `Перевести єдиного налагоджувальника на 16-годинні зміни без вихідних протягом трьох тижнів поспіль.`, correct: false }
+        ],
+        explanation: `Згідно з <em>Monitor and Control Resourcing</em> та <em>Acquire Resources</em>: перевантаження понад ліміт вимагає або <strong>Resource Leveling</strong> із прозорою зміною розкладу через врядування (CCB), або тимчасового підсилення зовнішнім ресурсом. Призначення некомпетентного працівника без допуску чи виснаження ключового спеціаліста порушує стандарти безпеки та якості.`
+      },
+      {
+        id: `c2`,
+        title: `Ситуація 2. Опір досвідчених токарів переходу на CAM-програмування`,
+        prompt: `Двоє операторів 5-го розряду з 20-річним стажем на універсальних верстатах побоюються скорочення та уникають роботи з 3D-симулятором і цифровою картою ВТК. Який інструмент із процесів Lead the Team та Plan Resource Management спрацює найкраще?`,
+        options: [
+          { id: `a`, text: `Видати наказ про штраф за повільне освоєння ПЗ і повністю ізолювати їх від обговорення проєкту.`, correct: false },
+          { id: `b`, text: `Провести відкриту комунікацію щодо гарантій зайнятості, організувати парне наставництво (Co-located) з технологом CAM, залучити до тестування ергономіки робочого місця та включити бонус за опанування нових компетенцій до Recognition Plan.`, correct: true },
+          { id: `c`, text: `Негайно звільнити обох операторів і зупинити цех на 2 місяці для пошуку нових кадрів.`, correct: false }
+        ],
+        explanation: `У межах <em>Lead the Team</em> (п. 2.6.2.4.2) високоефективна команда будується на довірі, спільному розумінні мети, навчанні та системі визнання (Recognition Plan). Високий досвід різання металів цих токарів — цінний неявний ресурс (tacit knowledge), який варто поєднати з цифровими навичками технолога.`
+      },
+      {
+        id: `c3`,
+        title: `Ситуація 3. Затримка постачання револьверної головки на 3 тижні`,
+        prompt: `Імпортна інструментальна головка затримується на митниці. Постачальник пропонує наявну на складі сумісну головку іншого бренду з аналогічними посадковими розмірами, але трохи меншою максимальною частотою обертання (4000 замість 4500 об/хв). Ваші дії за п. 2.6.2.3 (Acquire Resources)?`,
+        options: [
+          { id: `a`, text: `Встановити альтернативну головку таємно без повідомлення технолога й замовника, щоб не заповнювати документи.`, correct: false },
+          { id: `b`, text: `Оцінити інженерну сумісність, зафіксувати ризик зниження темпу на 10% (перевірити вплив на продуктивність OEE та допуски), підтвердити відсутність порушень стандартів безпеки і оформити заміну через Change Request.`, correct: true },
+          { id: `c`, text: `Повністю скасувати проєкт модернізації всього заводу.`, correct: false }
+        ],
+        explanation: `Пункт 2.6.2.3 PMBOK 8th прямо регламентує: при недоступності планових ресурсів допускається заміна <strong>альтернативними ресурсами</strong> з іншими характеристиками чи вартістю за умови, що всі ризики явно визнані, проаналізовані й не порушуються технічні, юридичні або безпекові вимоги.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q0`,
+        q: `1. Скільки процесів належить безпосередньо до сфери виконання «Ресурси» у PMBOK® Guide 8th Edition і в яких фокус-зонах вони розташовані?`,
+        opts: [
+          `5 процесів у 3 фокус-зонах (Planning, Executing, Monitoring & Controlling)`,
+          `6 процесів у всіх 5 фокус-зонах, включаючи Initiating та Closing`,
+          `4 процеси виключно у фокус-зоні Executing`
+        ],
+        ans: 0,
+        why: `За Table 2-1 та Figure 2-40 у сфері «Ресурси» 5 процесів: Plan Resource Management і Estimate Resources (Planning), Acquire Resources і Lead the Team (Executing), Monitor and Control Resourcing (Monitoring & Controlling).`
+      },
+      {
+        id: `q1`,
+        q: `2. Чим Resource Smoothing (згладжування ресурсів) принципово відрізняється від Resource Leveling (вирівнювання)?`,
+        opts: [
+          `Resource Smoothing завжди збільшує тривалість проєкту, а Leveling — ніколи`,
+          `Resource Smoothing пересуває роботи лише в межах резервів часу (Float) і не змінює критичний шлях`,
+          `Resource Leveling застосовується тільки для фінансових ресурсів`
+        ],
+        ans: 1,
+        why: `Resource Smoothing оптимізує навантаження без зміни критичного шляху та дати завершення проєкту (рухає роботи тільки в межах резервів), тоді як Resource Leveling може подовжити критичний шлях (RLCP).`
+      },
+      {
+        id: `q2`,
+        q: `3. Яке головне правило побудови матриці відповідальності RACI?`,
+        opts: [
+          `У кожному рядку має бути рівно один відповідальний за затвердження/приймання результату («A» — Accountable)`,
+          `Кожен працівник у таблиці повинен мати літеру «R» у кожному рядку`,
+          `Літера «A» може бути відсутня, якщо вказано «I»`
+        ],
+        ans: 0,
+        why: `Щоб уникнути розмитої відповідальності на виробництві, за кожну роботу чи результат відповідає рівно одна особа з роллю A (Accountable).`
+      },
+      {
+        id: `q3`,
+        q: `4. За моделлю VRIO (Resource-Based View), що забезпечує підприємству ресурс, який має Цінність (V) і Рідкісність (R), але конкуренти легко можуть його скопіювати (I = Ні)?`,
+        opts: [
+          `Конкурентну слабкість`,
+          `Тимчасову конкурентну перевагу`,
+          `Стійку довгострокову конкурентну перевагу`
+        ],
+        ans: 1,
+        why: `Якщо ресурс цінний і рідкісний, але легко імітується (незахищена технологія чи переманюваний спеціаліст), перевага буде тимчасовою.`
+      },
+      {
+        id: `q4`,
+        q: `5. Обчисліть показник OEE для верстата ЧПК, якщо Доступність = 90%, Продуктивність = 90%, Якість (придатні деталі) = 95%:`,
+        opts: [
+          `91.7% (середнє арифметичне)`,
+          `76.95% (добуток трьох факторів)`,
+          `85.5%`
+        ],
+        ans: 1,
+        why: `OEE = 0.90 × 0.90 × 0.95 = 0.7695 (76.95%). Множення показує кумулятивний ефект втрат на кожному етапі роботи верстата.`
+      },
+      {
+        id: `q5`,
+        q: `6. До якої категорії інструментів PMBOK 8th належить Green HRM (зелене управління персоналом)?`,
+        opts: [
+          `Інструмент процесу Plan Resource Management для поєднання кадрової політики зі сталим розвитком`,
+          `Лише фінансова метрика розрахунку податків`,
+          `Алгоритм комп'ютерного моделювання графіка`
+        ],
+        ans: 0,
+        why: `У Figure 2-41 Green human resource management прямо зазначено серед Tools & Techniques процесу Plan Resource Management.`
+      },
+      {
+        id: `q6`,
+        q: `7. За яких умов PMBOK 8th (п. 2.6.2.3 Acquire Resources) дозволяє залучати альтернативні ресурси при дефіциті основних?`,
+        opts: [
+          `Заборонено в будь-якому разі`,
+          `Дозволено за умови, що ризики визнані й не порушуються юридичні, регуляторні чи обов'язкові вимоги безпеки та якості`,
+          `Тільки якщо альтернативний ресурс удвічі дешевший`
+        ],
+        ans: 1,
+        why: `Альтернативні ресурси допустимі при обмеженнях ринку чи бюджету, якщо команда усвідомлює пов'язані ризики й дотримується всіх обов'язкових норм.`
+      },
+      {
+        id: `q7`,
+        q: `8. Який коефіцієнт утилізації персоналу та верстатів зазвичай вважається оптимальним балансом між ефективністю й ризиком вигорання / зносу?`,
+        opts: [
+          `75–85% доступного фонду часу`,
+          `100–115% постійно`,
+          `35–45%`
+        ],
+        ans: 0,
+        why: `Оптимум утилізації — 75–85%. Постійне навантаження >90–95% позбавляє цех буфера на ТО, навчання та спричиняє помилки через втому операторів.`
+      }
+    ];
+
+    const GLOSSARY_DATA = [
+      { term: `Сфера виконання «Ресурси»`, en: `Resources Performance Domain`, cat: `pmbok`, def: `Сфера проєктної діяльності, що охоплює ефективне планування, оцінювання, залучення, розвиток та контроль людських, фізичних і віртуальних ресурсів.`, ex: `Координація бригади налагоджувальників, 2 верстатів ЧПК і CAM-ліцензій у цеху № 2.` },
+      { term: `Ієрархічна структура ресурсів`, en: `Resource Breakdown Structure (RBS)`, cat: `pmbok`, def: `Декомпозиція ресурсів проєкту за категоріями (Персонал, Матеріали, Обладнання) для обліку, бюджетування й планування.`, ex: `Розділення потреб проєкту на розряди токарів, марки сталі та типи оснастки.` },
+      { term: `Вирівнювання ресурсів`, en: `Resource Leveling`, cat: `prod`, def: `Метод оптимізації розкладу, за якого дати початку й закінчення робіт зсуваються через обмеження ресурсів; може подовжити критичний шлях.`, ex: `Перенесення монтажу другого верстата, бо в цеху є лише одна бригада монтажників.` },
+      { term: `Згладжування ресурсів`, en: `Resource Smoothing`, cat: `prod`, def: `Коригування робіт виключно в межах їхнього резерву часу (Float), щоб вирівняти піки попиту без зміни дати завершення проєкту.`, ex: `Зсув фарбування огорож дільниці на 2 дні в межах вільного резерву.` },
+      { term: `Загальна ефективність обладнання`, en: `Overall Equipment Effectiveness (OEE)`, cat: `prod`, def: `Ключовий виробничий KPI, що дорівнює добутку Доступності, Продуктивності та Якості; світовий стандарт — від 85%.`, ex: `Оцінка реальної віддачі нового обробного центру ЧПК за зміну.` },
+      { term: `Коефіцієнт утилізації ресурсів`, en: `Resource Utilization Rate`, cat: `prod`, def: `Відношення фактично відпрацьованого продуктивного часу ресурсу до загального доступного фонду часу (оптимум 75–85%).`, ex: `Частка часу, коли оператор реально обробляє деталі, а не очікує заготовок.` },
+      { term: `Матриця RACI`, en: `Responsibility Assignment Matrix`, cat: `pmbok`, def: `Таблиця розподілу ролей (Responsible, Accountable, Consulted, Informed) між роботами та учасниками проєкту.`, ex: `Чітке закріплення за інженером з ОП відповідальності R за допуск LOTO.` },
+      { term: `Модель VRIO`, en: `Resource-Based View Framework`, cat: `pmbok`, def: `Стратегічний інструмент оцінки внутрішніх ресурсів за 4 критеріями: Value (цінність), Rarity (рідкісність), Imitability (складність копіювання), Organization.`, ex: `Унікальні технологічні постпроцесори + навчені оператори як стійка перевага заводу.` },
+      { term: `Зелене управління персоналом`, en: `Green Human Resource Management`, cat: `tailoring`, def: `Інструмент планування ресурсів, що інтегрує екологічну відповідальність у найм, навчання, мотивацію та щоденну роботу персоналу.`, ex: `Преміювання змін за зниження відходів металу та енергоспоживання ЧПК.` },
+      { term: `Фактори середовища підприємства`, en: `Enterprise Environmental Factors (EEFs)`, cat: `tailoring`, def: `Внутрішні та зовнішні умови поза прямим контролем проєкту, що впливають на нього (культура, ІТ, ринок кадрів, нормативи).`, ex: `Дефіцит налагоджувальників на локальному ринку праці та потужність цехової мережі.` },
+      { term: `Активи процесів організації`, en: `Organizational Process Assets (OPAs)`, cat: `tailoring`, def: `Плани, процедури, шаблони, стандарти PMO та бази знань (уроків) підприємства, що використовуються у проєкті.`, ex: `Корпоративна інструкція з охорони праці та архів витрат минулої модернізації.` },
+      { term: `Універсальні спеціалісти`, en: `Generalizing Specialists`, cat: `tailoring`, def: `Члени адаптивних команд із глибокою профільною спеціалізацією та суміжними навичками для взаємозамінності.`, ex: `Оператор ЧПК, який додатково вміє робити базовий замір ВТК і коригувати CAM-код.` },
+      { term: `Предиктивна аналітика ШІ`, en: `Predictive Analytics (AI)`, cat: `tailoring`, def: `Застосування машинного навчання до історичних та поточних даних для прогнозування збоїв, завантаження та ризиків.`, ex: `Прогноз зносу підшипників шпинделя за даними вібродатчиків до аварійної зупинки.` },
+      { term: `Вибір стратегії сорсингу`, en: `Plan Sourcing Strategy (Make-or-Buy)`, cat: `pmbok`, def: `Процес сфери Врядування з прийняття рішення: виконувати роботи власними силами чи закуповувати на аутсорсингу.`, ex: `Рішення замовити виготовлення нестандартної оснастки підряднику через брак власних потужностей.` },
+      { term: `Ресурсний / цеховий менеджер`, en: `Resource Manager`, cat: `pmbok`, def: `Керівник з адміністративними повноваженнями над пулом персоналу чи обладнання у функціональній або матричній структурі.`, ex: `Начальник механічного цеху № 2, що погоджує виділення верстатників на проєкт.` },
+      { term: `Інформаційний радіатор`, en: `Information Radiator`, cat: `tailoring`, def: `Фізичний візуальний стенд у цеху, що відкрито відображає прогрес, вузькі місця, показники якості й завантаження команди.`, ex: `Магнітна дошка змінних завдань та щоденного OEE прямо на проході дільниці ЧПК.` }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      completedTiming: [],
+      quizAnswers: {},
+      caseDecisions: {},
+      oeePreset: `rampup`,
+      oeeShift: 480,
+      oeeDowntime: 72,
+      oeePerf: 88,
+      oeeQual: 95,
+      oeeStaffUtil: 82
+    };
+
+    let currentRaci = JSON.parse(JSON.stringify(RACI_DEFAULT));
+    let vrioState = { v: true, r: true, i: true, o: true };
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if host rejects oversized or transient call
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: TIMING & LECTURE TIMER
+    // =========================================================================
+    function renderTimingList() {
+      const container = document.getElementById(`timing-list`);
+      if (!container) return;
+
+      container.innerHTML = TIMING_DATA.map((item, idx) => {
+        const isDone = appState.completedTiming.includes(item.id);
+        return `
+          <div class="timing-item ${isDone ? `is-done` : ``}">
+            <div class="timing-time">0${idx + 1} / ${item.range}</div>
+            <div>
+              <strong style="display:block; margin-bottom:var(--space-xs);">${item.title}</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">${item.detail}</span>
+            </div>
+            <button type="button" class="btn btn-sm ${isDone ? `btn-primary` : `btn-secondary`}" onclick="toggleTimingItem('${item.id}')">
+              ${isDone ? `Виконано (${item.mins} хв)` : `Позначити (+${item.mins} хв)`}
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      updateProgressBar();
+    }
+
+    function toggleTimingItem(id) {
+      const idx = appState.completedTiming.indexOf(id);
+      if (idx === -1) {
+        appState.completedTiming.push(id);
+      } else {
+        appState.completedTiming.splice(idx, 1);
+      }
+      renderTimingList();
+      persistState();
+    }
+
+    function updateProgressBar() {
+      const doneMins = TIMING_DATA
+        .filter((t) => appState.completedTiming.includes(t.id))
+        .reduce((acc, t) => acc + t.mins, 0);
+      const pct = Math.round((doneMins / 90) * 100);
+
+      const textEl = document.getElementById(`rail-progress-text`);
+      const fillEl = document.getElementById(`rail-progress-fill`);
+      if (textEl) textEl.textContent = `Опрацьовано: ${doneMins} / 90 хв (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function formatTimeMMSS(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function toggleLectureTimer() {
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const disp = document.getElementById(`lecture-timer-display`);
+      if (!btn || !disp) return;
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = `Продовжити`;
+      } else {
+        btn.textContent = `Пауза`;
+        timerInterval = setInterval(() => {
+          timerSeconds += 1;
+          if (timerSeconds > 5400) timerSeconds = 5400;
+          disp.textContent = `${formatTimeMMSS(timerSeconds)} / 90:00`;
+        }, 1000);
+      }
+    }
+
+    function resetLectureTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const disp = document.getElementById(`lecture-timer-display`);
+      if (btn) btn.textContent = `Старт таймера`;
+      if (disp) disp.textContent = `00:00 / 90:00`;
+    }
+
+    // =========================================================================
+    // SECTION 2: RBS & VRIO
+    // =========================================================================
+    function filterRbs(cat, btnEl) {
+      const wrap = document.getElementById(`rbs-filters`);
+      if (wrap && btnEl) {
+        wrap.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      const grid = document.getElementById(`rbs-cards`);
+      if (!grid) return;
+
+      const list = cat === `all` ? RBS_ITEMS : RBS_ITEMS.filter((i) => i.cat === cat);
+      grid.innerHTML = list.map((item) => `
+        <div class="figure-card">
+          <span class="tag tag-slate">${item.group}</span>
+          <h4 style="margin:var(--space-sm) 0 var(--space-xs) 0;">${item.role}</h4>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:0;">${item.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    function loadVrioPreset(idx, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      const preset = VRIO_PRESETS[idx];
+      if (!preset) return;
+      vrioState = { v: preset.v, r: preset.r, i: preset.i, o: preset.o };
+      renderVrio(preset.note);
+    }
+
+    function toggleVrioKey(key) {
+      const presetsWrap = document.getElementById(`vrio-presets`);
+      if (presetsWrap) {
+        presetsWrap.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+      }
+      vrioState[key] = !vrioState[key];
+      renderVrio(`Користувацьке моделювання критеріїв VRIO для оцінки конкурентної спроможності ресурсу цеху.`);
+    }
+
+    function renderVrio(customNote) {
+      const labels = {
+        v: [ `ТАК: створює цінність`, `НІ: не дає ефекту` ],
+        r: [ `ТАК: рідкісний на ринку`, `НІ: масово доступний` ],
+        i: [ `ТАК: важко скопіювати`, `НІ: легко відтворити` ],
+        o: [ `ТАК: цех організований`, `НІ: процеси не готові` ]
+      };
+
+      [`v`, `r`, `i`, `o`].forEach((k) => {
+        const btn = document.querySelector(`.vrio-toggle[data-key="${k}"]`);
+        const statusEl = document.getElementById(`vrio-status-${k}`);
+        if (btn) {
+          btn.classList.toggle(`is-yes`, vrioState[k]);
+        }
+        if (statusEl) {
+          statusEl.textContent = vrioState[k] ? labels[k][0] : labels[k][1];
+        }
+      });
+
+      let verdict = ``;
+      let tagClass = `tag-slate`;
+
+      if (!vrioState.v) {
+        verdict = `Конкурентна слабкість (Competitive Disadvantage)`;
+        tagClass = `tag-error`;
+      } else if (!vrioState.r) {
+        verdict = `Конкурентний паритет (Competitive Parity)`;
+        tagClass = `tag-slate`;
+      } else if (!vrioState.i) {
+        verdict = `Тимчасова конкурентна перевага (Temporary Advantage)`;
+        tagClass = `tag-warning`;
+      } else if (!vrioState.o) {
+        verdict = `Невикористаний потенціал переваги (потрібна перебудова організації!)`;
+        tagClass = `tag-warning`;
+      } else {
+        verdict = `Стійка конкурентна перевага (Sustained Competitive Advantage)`;
+        tagClass = `tag-positive`;
+      }
+
+      const diagEl = document.getElementById(`vrio-diagnosis`);
+      if (diagEl) {
+        diagEl.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <span class="dossier-meta">Висновок за моделлю VRIO:</span>
+            <span class="tag ${tagClass}">${verdict}</span>
+          </div>
+          <p style="margin:0; font-size:0.9375rem;">${customNote}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: PROCESSES & RACI
+    // =========================================================================
+    function renderProcesses(selectedId) {
+      const selEl = document.getElementById(`process-selector`);
+      const detailEl = document.getElementById(`process-detail-panel`);
+      if (!selEl || !detailEl) return;
+
+      selEl.innerHTML = PROCESSES_DATA.map((p, idx) => `
+        <button type="button" class="process-node ${p.id === selectedId ? `is-selected` : ``}" onclick="renderProcesses('${p.id}')">
+          <span class="tag tag-slate">${p.zone}</span>
+          <strong style="font-size:0.9375rem; line-height:1.25;">0${idx + 1}. ${p.ua}</strong>
+          <span class="dossier-meta" style="font-size:0.7rem;">${p.name}</span>
+        </button>
+      `).join(``);
+
+      const proc = PROCESSES_DATA.find((p) => p.id === selectedId) || PROCESSES_DATA[0];
+      detailEl.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <div>
+            <span class="tag">${proc.zone} Focus Area</span>
+            <h4 style="font-family:var(--font-headline); font-size:1.35rem; margin:var(--space-xs) 0 0 0;">${proc.ua} (${proc.name})</h4>
+          </div>
+        </div>
+        <p style="margin-top:var(--space-sm);">${proc.summary}</p>
+        <div class="itto-grid">
+          <div class="itto-col">
+            <div class="aside-box-title">Входи (Inputs)</div>
+            <ul class="editorial-list" style="margin:0; padding-left:1.1rem; font-size:0.875rem;">
+              ${proc.inputs.map((x) => `<li>${x}</li>`).join(``)}
+            </ul>
+          </div>
+          <div class="itto-col">
+            <div class="aside-box-title">Інструменти й методи (Tools &amp; Techniques)</div>
+            <ul class="editorial-list" style="margin:0; padding-left:1.1rem; font-size:0.875rem;">
+              ${proc.tools.map((x) => `<li>${x}</li>`).join(``)}
+            </ul>
+          </div>
+          <div class="itto-col">
+            <div class="aside-box-title">Виходи (Outputs)</div>
+            <ul class="editorial-list" style="margin:0; padding-left:1.1rem; font-size:0.875rem;">
+              ${proc.outputs.map((x) => `<li>${x}</li>`).join(``)}
+            </ul>
+          </div>
+        </div>
+        <div class="aside-box" style="margin-bottom:0;">
+          <div class="aside-box-title">Виробниче застосування у цеху № 2</div>
+          <p style="margin:0; font-size:0.9375rem;">${proc.factory}</p>
+        </div>
+      `;
+    }
+
+    function renderRaciTable() {
+      const tbody = document.getElementById(`raci-tbody`);
+      if (!tbody) return;
+
+      tbody.innerHTML = currentRaci.map((row, rIdx) => `
+        <tr>
+          <td><strong>${row.task}</strong></td>
+          ${row.cells.map((val, cIdx) => `
+            <td style="text-align:center;">
+              <button type="button" class="raci-btn" data-val="${val}" aria-label="${row.task} — ${RACI_ROLES[cIdx]}: ${val}" onclick="cycleRaciCell(${rIdx}, ${cIdx})">${val}</button>
+            </td>
+          `).join(``)}
+        </tr>
+      `).join(``);
+    }
+
+    function cycleRaciCell(rIdx, cIdx) {
+      const order = [`R`, `A`, `C`, `I`];
+      const cur = currentRaci[rIdx].cells[cIdx];
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      currentRaci[rIdx].cells[cIdx] = next;
+      renderRaciTable();
+      const msg = document.getElementById(`raci-validation-msg`);
+      if (msg) msg.style.display = `none`;
+    }
+
+    function validateRaci() {
+      const msg = document.getElementById(`raci-validation-msg`);
+      if (!msg) return;
+
+      const issues = [];
+      currentRaci.forEach((row) => {
+        const aCount = row.cells.filter((c) => c === `A`).length;
+        const rCount = row.cells.filter((c) => c === `R`).length;
+        if (aCount !== 1) {
+          issues.push(`${row.task}: виявлено ${aCount} ролей «A» (має бути рівно 1 відповідальний за приймання!).`);
+        }
+        if (rCount < 1) {
+          issues.push(`${row.task}: відсутній жоден виконавець «R».`);
+        }
+      });
+
+      msg.style.display = `block`;
+      if (issues.length === 0) {
+        msg.innerHTML = `<span class="tag tag-positive">Матриця валідна</span> <span style="margin-left:var(--space-xs);">У кожному рядку визначено рівно одного єдиного відповідального (A) та щонайменше одного виконавця (R).</span>`;
+      } else {
+        msg.innerHTML = `<span class="tag tag-error">Виявлено порушення RACI</span><ul class="editorial-list" style="margin-top:var(--space-xs); margin-bottom:0;">${issues.map((i) => `<li>${i}</li>`).join(``)}</ul>`;
+      }
+    }
+
+    function resetRaciStandard() {
+      currentRaci = JSON.parse(JSON.stringify(RACI_DEFAULT));
+      renderRaciTable();
+      const msg = document.getElementById(`raci-validation-msg`);
+      if (msg) msg.style.display = `none`;
+    }
+
+    // =========================================================================
+    // SECTION 4: TAILORING & AI SIMULATOR
+    // =========================================================================
+    function selectApproach(key, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+      const panel = document.getElementById(`tailoring-approach-panel`);
+      const data = APPROACH_CONTENT[key];
+      if (!panel || !data) return;
+
+      panel.innerHTML = `
+        <span class="tag tag-slate">${data.badge}</span>
+        <p style="margin-top:var(--space-sm);">${data.desc}</p>
+        <ul class="editorial-list" style="margin-bottom:0;">
+          ${data.items.map((x) => `<li>${x}</li>`).join(``)}
+        </ul>
+      `;
+    }
+
+    function updateAiSim() {
+      const batchesEl = document.getElementById(`ai-batches`);
+      const wearEl = document.getElementById(`ai-wear`);
+      const levelEl = document.getElementById(`ai-level`);
+      if (!batchesEl || !wearEl || !levelEl) return;
+
+      const batches = Number(batchesEl.value);
+      const wear = Number(wearEl.value) / 100;
+      const aiPct = Number(levelEl.value);
+
+      const bVal = document.getElementById(`ai-batches-val`);
+      const wVal = document.getElementById(`ai-wear-val`);
+      const lVal = document.getElementById(`ai-level-val`);
+      if (bVal) bVal.textContent = `${batches} партій`;
+      if (wVal) wVal.textContent = `${wear.toFixed(2)}x`;
+      if (lVal) lVal.textContent = `${aiPct}%`;
+
+      // Base hours per batch = 14h setup & adjustment; AI predictive scheduling reduces emergency reworks up to 24%
+      const aiSavingsFactor = 1 - (aiPct / 100) * 0.24;
+      const reqHours = Math.round(batches * 14 * wear * aiSavingsFactor);
+
+      // Downtime risk drops from ~11% baseline to ~3.2% with predictive AI telemetry
+      const downtimePct = Math.max(2.5, ((11.5 * wear) - (aiPct / 100) * 6.8)).toFixed(1);
+
+      // 1 specialist works ~145 productive hours/month (at 85% utilization of 170h)
+      const staffNeeded = Math.max(1, Math.ceil(reqHours / 145));
+
+      const outH = document.getElementById(`ai-out-hours`);
+      const outD = document.getElementById(`ai-out-downtime`);
+      const outS = document.getElementById(`ai-out-staff`);
+      if (outH) outH.textContent = `${reqHours} год/міс`;
+      if (outD) outD.textContent = `${downtimePct}% фонду`;
+      if (outS) outS.textContent = `${staffNeeded} налагодж.`;
+    }
+
+    // =========================================================================
+    // SECTION 5: SCHEDULE OPTIMIZATION SVG (LEVELING vs SMOOTHING)
+    // =========================================================================
+    function setOptMode(mode, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+
+      const sc = OPT_SCENARIOS[mode] || OPT_SCENARIOS.base;
+      const titleEl = document.getElementById(`opt-chart-title`);
+      const subEl = document.getElementById(`opt-chart-sub`);
+      const badgeEl = document.getElementById(`opt-duration-badge`);
+      const svgWrap = document.getElementById(`opt-svg-container`);
+      if (!svgWrap) return;
+
+      if (titleEl) titleEl.textContent = sc.title;
+      if (subEl) subEl.textContent = sc.sub;
+      if (badgeEl) {
+        badgeEl.textContent = sc.badge;
+        badgeEl.className = `tag ${sc.badgeClass}`;
+      }
+
+      // Build clean responsive SVG histogram
+      const width = 760;
+      const height = 220;
+      const padL = 44;
+      const padR = 20;
+      const padT = 20;
+      const padB = 38;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+      const maxVal = 4.5;
+      const n = sc.days.length;
+      const barStep = plotW / 13; // Keep consistent horizontal scale across 10 and 13 days
+      const barW = barStep * 0.62;
+
+      const limitY = padT + plotH - (sc.limit / maxVal) * plotH;
+
+      let gridLines = ``;
+      [1, 2, 3, 4].forEach((v) => {
+        const y = padT + plotH - (v / maxVal) * plotH;
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${v}</text>
+        `;
+      });
+
+      let bars = ``;
+      sc.days.forEach((val, idx) => {
+        const x = padL + idx * barStep + (barStep - barW) / 2;
+        const barH = (val / maxVal) * plotH;
+        const y = padT + plotH - barH;
+        const isOver = val > sc.limit;
+        const fillColor = isOver ? `var(--data-4)` : `var(--data-1)`;
+        bars += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="2" fill="${fillColor}" />
+          <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${fillColor}" font-family="var(--font-label)" font-size="11" font-weight="600">${val}</text>
+          <text x="${x + barW / 2}" y="${height - 14}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Д${idx + 1}</text>
+        `;
+      });
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${sc.title}">
+          ${gridLines}
+          ${bars}
+          <line x1="${padL}" y1="${limitY}" x2="${width - padR}" y2="${limitY}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="${width - padR}" y="${limitY - 6}" text-anchor="end" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="600">ЛІМІТ ЦЕХУ = 2 НАЛАГОДЖУВАЛЬНИКИ</text>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${width - padR}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1.5" />
+        </svg>
+        <p style="margin:var(--space-sm) 0 0 0; font-size:0.9rem; color:var(--on-surface-variant);">${sc.note}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 6: OEE & RESOURCE UTILIZATION CALCULATOR
+    // =========================================================================
+    function loadOeePreset(presetKey, btnEl) {
+      const wrap = document.getElementById(`oee-presets`);
+      if (wrap) {
+        wrap.querySelectorAll(`button`).forEach((b) => b.classList.remove(`is-active`));
+        if (btnEl) btnEl.classList.add(`is-active`);
+      }
+      const presets = {
+        old: { shift: 480, downtime: 120, perf: 76, qual: 91, staff: 92 },
+        rampup: { shift: 480, downtime: 72, perf: 88, qual: 95, staff: 82 },
+        worldclass: { shift: 480, downtime: 24, perf: 95, qual: 99, staff: 81 }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+
+      const sEl = document.getElementById(`oee-shift`);
+      const dEl = document.getElementById(`oee-downtime`);
+      const pEl = document.getElementById(`oee-perf`);
+      const qEl = document.getElementById(`oee-qual`);
+      const uEl = document.getElementById(`oee-staff-util`);
+
+      if (sEl) sEl.value = p.shift;
+      if (dEl) dEl.value = p.downtime;
+      if (pEl) pEl.value = p.perf;
+      if (qEl) qEl.value = p.qual;
+      if (uEl) uEl.value = p.staff;
+
+      appState.oeePreset = presetKey;
+      calcOee();
+      persistState();
+    }
+
+    function calcOee() {
+      const sEl = document.getElementById(`oee-shift`);
+      const dEl = document.getElementById(`oee-downtime`);
+      const pEl = document.getElementById(`oee-perf`);
+      const qEl = document.getElementById(`oee-qual`);
+      const uEl = document.getElementById(`oee-staff-util`);
+      if (!sEl || !dEl || !pEl || !qEl || !uEl) return;
+
+      const shift = Number(sEl.value);
+      const downtime = Math.min(shift - 30, Number(dEl.value));
+      const perf = Number(pEl.value);
+      const qual = Number(qEl.value);
+      const staffUtil = Number(uEl.value);
+
+      appState.oeeShift = shift;
+      appState.oeeDowntime = downtime;
+      appState.oeePerf = perf;
+      appState.oeeQual = qual;
+      appState.oeeStaffUtil = staffUtil;
+
+      const sv = document.getElementById(`oee-shift-val`);
+      const dv = document.getElementById(`oee-downtime-val`);
+      const pv = document.getElementById(`oee-perf-val`);
+      const qv = document.getElementById(`oee-qual-val`);
+      const uv = document.getElementById(`oee-staff-util-val`);
+      if (sv) sv.textContent = `${shift} хв`;
+      if (dv) dv.textContent = `${downtime} хв`;
+      if (pv) pv.textContent = `${perf}%`;
+      if (qv) qv.textContent = `${qual}%`;
+      if (uv) uv.textContent = `${staffUtil}%`;
+
+      const availability = ((shift - downtime) / shift) * 100;
+      const oee = (availability / 100) * (perf / 100) * (qual / 100) * 100;
+
+      const totalEl = document.getElementById(`oee-total-readout`);
+      const verdictEl = document.getElementById(`oee-verdict`);
+      const barsEl = document.getElementById(`oee-bars-svg`);
+      const utilEl = document.getElementById(`oee-util-box`);
+
+      if (totalEl) totalEl.textContent = `${oee.toFixed(1)}%`;
+
+      if (verdictEl) {
+        if (oee >= 85) {
+          verdictEl.innerHTML = `<span class="tag tag-positive">Рівень World Class (≥ 85%)</span> — еталонна робота цеху ЧПК.`;
+        } else if (oee >= 65) {
+          verdictEl.innerHTML = `<span class="tag tag-warning">Середній рівень (65–84.9%)</span> — резерв росту у скороченні переналагоджень (SMED).`;
+        } else {
+          verdictEl.innerHTML = `<span class="tag tag-error">Критичні втрати (&lt; 65%)</span> — значні простої чи брак, потрібен аудит ресурсів.`;
+        }
+      }
+
+      if (barsEl) {
+        const items = [
+          { label: `Доступність (A)`, val: availability, color: `var(--data-1)` },
+          { label: `Продуктивність (P)`, val: perf, color: `var(--data-2)` },
+          { label: `Якість (Q)`, val: qual, color: `var(--data-3)` }
+        ];
+        barsEl.innerHTML = `
+          <svg viewBox="0 0 420 120" role="img" aria-label="Складові OEE">
+            ${items.map((it, i) => {
+              const y = 12 + i * 36;
+              const barMax = 220;
+              const w = (Math.min(100, it.val) / 100) * barMax;
+              return `
+                <text x="0" y="${y + 15}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">${it.label}</text>
+                <rect x="145" y="${y}" width="${barMax}" height="20" rx="2" fill="var(--surface-container)" />
+                <rect x="145" y="${y}" width="${w}" height="20" rx="2" fill="${it.color}" />
+                <text x="375" y="${y + 15}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">${it.val.toFixed(1)}%</text>
+              `;
+            }).join(``)}
+          </svg>
+        `;
+      }
+
+      if (utilEl) {
+        let uTag = `tag-positive`;
+        let uMsg = `Оптимальна зона (75–85%): є буфер на ТО, інструктаж і обмін знаннями.`;
+        if (staffUtil > 90) {
+          uTag = `tag-error`;
+          uMsg = `Перевантаження (>90%): ризик помилок операторів, травматизму та зростання плинності кадрів.`;
+        } else if (staffUtil < 70) {
+          uTag = `tag-warning`;
+          uMsg = `Недовантаження (<70%): надлишкові витрати ФОП або очікування заготовок на дільниці.`;
+        }
+        utilEl.innerHTML = `
+          <div class="aside-box-title">Коефіцієнт утилізації персоналу: ${staffUtil}%</div>
+          <span class="tag ${uTag}">${uMsg}</span>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 7: CASE STUDY, QUIZ & GLOSSARY
+    // =========================================================================
+    function renderCaseScenarios() {
+      const wrap = document.getElementById(`case-scenarios`);
+      if (!wrap) return;
+
+      wrap.innerHTML = CASE_SCENARIOS.map((sc) => {
+        const chosen = appState.caseDecisions[sc.id];
+        const chosenOpt = sc.options.find((o) => o.id === chosen);
+        return `
+          <div class="figure-card">
+            <h4 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">${sc.title}</h4>
+            <p style="margin:0 0 var(--space-sm) 0;">${sc.prompt}</p>
+            <div class="option-list">
+              ${sc.options.map((opt) => {
+                let cls = ``;
+                if (chosen === opt.id) {
+                  cls = opt.correct ? `is-correct` : `is-wrong`;
+                } else if (chosen && opt.correct) {
+                  cls = `is-correct`;
+                }
+                return `
+                  <button type="button" class="option-btn ${cls}" onclick="pickCaseOption('${sc.id}', '${opt.id}')">
+                    <span class="num-cell" style="font-weight:700;">${opt.id.toUpperCase()})</span>
+                    <span>${opt.text}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${chosenOpt ? `
+              <div class="feedback-panel ${chosenOpt.correct ? `is-correct` : `is-wrong`}">
+                <strong>${chosenOpt.correct ? `Вірне управлінське рішення.` : `Не оптимально.`}</strong> ${sc.explanation}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function pickCaseOption(scId, optId) {
+      appState.caseDecisions[scId] = optId;
+      renderCaseScenarios();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const wrap = document.getElementById(`quiz-container`);
+      if (!wrap) return;
+
+      let score = 0;
+      let answeredCount = 0;
+
+      wrap.innerHTML = QUIZ_DATA.map((item) => {
+        const chosen = appState.quizAnswers[item.id];
+        const hasChoice = typeof chosen === `number`;
+        if (hasChoice) {
+          answeredCount += 1;
+          if (chosen === item.ans) score += 1;
+        }
+
+        return `
+          <div class="figure-card">
+            <strong style="display:block; margin-bottom:var(--space-sm);">${item.q}</strong>
+            <div class="option-list">
+              ${item.opts.map((optText, oIdx) => {
+                let cls = ``;
+                if (hasChoice) {
+                  if (oIdx === item.ans) cls = `is-correct`;
+                  else if (oIdx === chosen) cls = `is-wrong`;
+                }
+                return `
+                  <button type="button" class="option-btn ${cls}" onclick="pickQuizOption('${item.id}', ${oIdx})">
+                    <span class="num-cell" style="font-weight:700;">${oIdx + 1}.</span>
+                    <span>${optText}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${hasChoice ? `
+              <div class="feedback-panel ${chosen === item.ans ? `is-correct` : `is-wrong`}">
+                <strong>${chosen === item.ans ? `Правильно!` : `Помилка.`}</strong> ${item.why}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+
+      const railScore = document.getElementById(`rail-quiz-score`);
+      const inlineScore = document.getElementById(`quiz-summary-inline`);
+      if (railScore) railScore.textContent = `Результат: ${score} / ${QUIZ_DATA.length}`;
+      if (inlineScore) {
+        inlineScore.textContent = answeredCount > 0
+          ? `Набрано балів: ${score} із ${QUIZ_DATA.length} (відповідей: ${answeredCount})`
+          : `Оберіть варіант відповіді у кожному питанні`;
+      }
+    }
+
+    function pickQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Натисніть ще раз для скидання тесту`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Пройти тест повторно`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити скидання?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Скинути прогрес заняття`;
+      appState.completedTiming = [];
+      appState.quizAnswers = {};
+      appState.caseDecisions = {};
+      renderTimingList();
+      renderCaseScenarios();
+      renderQuiz();
+      persistState();
+    }
+
+    function renderGlossary() {
+      const searchEl = document.getElementById(`glossary-search`);
+      const catEl = document.getElementById(`glossary-cat`);
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = GLOSSARY_DATA.filter((g) => {
+        const matchCat = cat === `all` || g.cat === cat;
+        const matchQ = !query ||
+          g.term.toLowerCase().includes(query) ||
+          g.en.toLowerCase().includes(query) ||
+          g.def.toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="aside-box" style="grid-column:1 / -1;">
+            <div class="aside-box-title">Нічого не знайдено</div>
+            <p style="margin:0;">За запитом «${query}» термінів не знайдено. Спробуйте змінити ключове слово або обрати «Усі категорії».</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((g) => `
+        <div class="figure-card">
+          <div class="dossier-meta" style="color:var(--secondary); margin-bottom:var(--space-xs);">${g.en}</div>
+          <h4 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); font-size:1.1rem;">${g.term}</h4>
+          <p style="font-size:0.9rem; margin:0 0 var(--space-xs) 0;">${g.def}</p>
+          <p style="font-size:0.8125rem; color:var(--on-surface-variant); margin:0;"><strong>Приклад:</strong> ${g.ex}</p>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP & STATE HYDRATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedTiming)) appState.completedTiming = saved.completedTiming;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.caseDecisions && typeof saved.caseDecisions === `object`) appState.caseDecisions = saved.caseDecisions;
+            if (typeof saved.oeeShift === `number`) appState.oeeShift = saved.oeeShift;
+            if (typeof saved.oeeDowntime === `number`) appState.oeeDowntime = saved.oeeDowntime;
+            if (typeof saved.oeePerf === `number`) appState.oeePerf = saved.oeePerf;
+            if (typeof saved.oeeQual === `number`) appState.oeeQual = saved.oeeQual;
+            if (typeof saved.oeeStaffUtil === `number`) appState.oeeStaffUtil = saved.oeeStaffUtil;
+          }
+        } catch (e) {
+          // Proceed with default initial state
+        }
+      }
+
+      // Sync OEE sliders to restored state
+      const sEl = document.getElementById(`oee-shift`);
+      const dEl = document.getElementById(`oee-downtime`);
+      const pEl = document.getElementById(`oee-perf`);
+      const qEl = document.getElementById(`oee-qual`);
+      const uEl = document.getElementById(`oee-staff-util`);
+      if (sEl) sEl.value = appState.oeeShift;
+      if (dEl) dEl.value = appState.oeeDowntime;
+      if (pEl) pEl.value = appState.oeePerf;
+      if (qEl) qEl.value = appState.oeeQual;
+      if (uEl) uEl.value = appState.oeeStaffUtil;
+
+      renderTimingList();
+      filterRbs(`all`, null);
+      renderVrio(VRIO_PRESETS[0].note);
+      renderProcesses(`plan`);
+      renderRaciTable();
+      selectApproach(`predictive`, null);
+      updateAiSim();
+      setOptMode(`base`, null);
+      calcOee();
+      renderCaseScenarios();
+      renderQuiz();
+      renderGlossary();
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll(`.lecture-section`);
+      const navLinks = document.querySelectorAll(`.rail-nav a`);
+      if (!sections.length || !navLinks.length || typeof IntersectionObserver === `undefined`) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute(`id`);
+            navLinks.forEach((link) => {
+              link.classList.toggle(`is-current`, link.getAttribute(`href`) === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: `-15% 0px -70% 0px`, threshold: 0.01 });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
